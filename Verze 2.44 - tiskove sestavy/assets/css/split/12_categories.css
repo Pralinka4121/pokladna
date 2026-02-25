@@ -1,0 +1,33 @@
+/* ------------------- Settings: Kategorie (karty) ------------------- */
+.settings-categories-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:6px 2px;
+}
+
+.cat-row-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#ffffff;
+  border:1px solid rgba(0,0,0,0.08);
+  border-radius:14px;
+  padding:14px 14px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.06);
+}
+
+.cat-row-main{ min-width:0; }
+.cat-row-title{ font-size:1.1rem; font-weight:800; }
+.cat-row-meta{ font-size:0.9rem; opacity:0.7; margin-top:4px; }
+
+.cat-row-actions{ display:flex; gap:10px; }
+
+.empty-hint{
+  padding:16px;
+  border:1px dashed rgba(0,0,0,0.18);
+  border-radius:14px;
+  opacity:0.7;
+  background:rgba(255,255,255,0.65);
+}

@@ -1,0 +1,310 @@
+/* =========================================================
+   ADMIN → Nastavení → Produkty → Úprava produktu (MODAL)
+   ---------------------------------------------------------
+   Cíl: modernější, čistší a „POS-friendly“ vzhled bez toho,
+   aby se rozbil zbytek aplikace.
+
+   Tento soubor je izolovaný pouze pro modal:
+   #modal-product-editor (třída .admin-products-edit)
+   ---------------------------------------------------------
+   Tip: Kdykoliv chceš změnit jen grafiku editoru produktu,
+   upravuj výhradně tady.
+   ========================================================= */
+
+.admin-products-edit{
+  /* lokální “theme” jen pro editor produktu */
+  --ae-bg: #ffffff;
+  --ae-muted: #6b7280;
+  --ae-border: #d1d5db;
+  --ae-soft: #f3f4f6;
+  --ae-soft2: #f8fafc;
+  --ae-radius: 18px;
+}
+
+/* --- Kontejner modalu --- */
+.admin-products-edit .modal-content{
+  width: min(980px, 96vw) !important;
+  max-width: 980px !important;
+  border-radius: var(--ae-radius);
+  overflow: hidden;
+  background: var(--ae-bg);
+}
+
+/* --- Hlavička --- */
+.admin-products-edit .modal-header{
+  padding: 22px 24px;
+  background: linear-gradient(180deg, #232323 0%, #111111 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-products-edit .modal-header h2{
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+}
+
+.admin-products-edit .icon-close{
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,0.96);
+}
+.admin-products-edit .icon-close::before,
+.admin-products-edit .icon-close::after{
+  width: 20px;
+  height: 3px;
+  background: #111;
+}
+
+/* --- Tělo modalu --- */
+.admin-products-edit .prod-editor-pad{
+  padding: 18px 22px 14px;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ae-bg);
+}
+
+/* --- Grid formuláře --- */
+.admin-products-edit .prod-form{
+  margin-top: 0;
+  gap: 16px;
+  grid-template-columns: 1.55fr 1fr 0.85fr;
+  align-items: start;
+}
+
+.admin-products-edit .prod-form .field{
+  min-width: 0;
+  gap: 8px;
+}
+
+.admin-products-edit .prod-form .field label{
+  font-size: 0.80rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ae-muted);
+}
+
+/* Inputy/selecty mají v HTML třídu .input (a je to záměr)
+   → sjednotíme styl jen v rámci tohoto modalu. */
+.admin-products-edit .input{
+  height: 54px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--ae-border);
+  background: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.admin-products-edit .input:focus{
+  border-color: rgba(0, 120, 212, 0.85);
+  box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.14);
+}
+
+.admin-products-edit .input:disabled{
+  background: var(--ae-soft);
+  color: #6b7280;
+}
+
+/* select – malé vylepšení šipky (není nutné, jen hezčí) */
+.admin-products-edit select.input{
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #111 50%),
+    linear-gradient(135deg, #111 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 22px) calc(50% - 3px),
+    calc(100% - 16px) calc(50% - 3px),
+    0 0;
+  background-size:
+    6px 6px,
+    6px 6px,
+    100% 100%;
+  background-repeat: no-repeat;
+  padding-right: 44px;
+}
+
+/* --- Checkbox “karty” --- */
+.admin-products-edit .checkbox-field{
+  align-self: end;
+}
+
+.admin-products-edit .checkbox-field label{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--ae-border);
+  background: var(--ae-soft2);
+  color: #111;
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .05s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.admin-products-edit .checkbox-field label:active{ transform: scale(0.99); }
+
+.admin-products-edit .checkbox-field input[type="checkbox"]{
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+}
+
+/* --- Obrázek --- */
+.admin-products-edit .prod-image-area{
+  border: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 14px;
+  gap: 14px;
+}
+
+.admin-products-edit .prod-image-area .muted{
+  color: var(--ae-muted);
+  font-weight: 800;
+}
+
+.admin-products-edit .prod-image-area input[type="file"]{
+  width: 100%;
+  font-weight: 800;
+  color: #111;
+}
+
+.admin-products-edit .prod-image-area input[type="file"]::file-selector-button{
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 900;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.admin-products-edit .prod-image-area input[type="file"]::file-selector-button:hover{
+  filter: brightness(0.95);
+}
+
+/* --- Akční tlačítka --- */
+.admin-products-edit .prod-editor-actions{
+  position: sticky;
+  bottom: 0;
+  padding-top: 14px;
+  background: linear-gradient(0deg, rgba(255,255,255,1) 65%, rgba(255,255,255,0) 100%);
+}
+
+.admin-products-edit .big-btn{
+  padding: 16px 22px;
+  font-size: 1.15rem;
+  border-radius: 16px;
+  border: 1.5px solid #e5e7eb;
+}
+
+.admin-products-edit #prod-edit-delete-btn,
+.admin-products-edit .big-btn[style*="--danger"],
+.admin-products-edit .big-btn[style*="var(--danger)"]{
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 18px rgba(232, 17, 35, 0.18);
+}
+
+.admin-products-edit .big-btn[style*="--success"],
+.admin-products-edit .big-btn[style*="var(--success)"]{
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 18px rgba(16, 124, 16, 0.18);
+}
+
+.admin-products-edit .big-btn:hover{ transform: translateY(-1px); }
+
+/* --- Responsivita --- */
+@media (max-width: 920px){
+  .admin-products-edit .modal-header h2{ font-size: 2.0rem; }
+  .admin-products-edit .prod-form{ grid-template-columns: 1fr; }
+  .admin-products-edit .checkbox-field{ align-self: stretch; }
+  .admin-products-edit .checkbox-field label{ justify-content: flex-start; }
+}
+
+
+/* =========================================================
+   ADMIN PRODUCTS EDIT – compact (15" 4:3 / menší displeje)
+   - v ostré verzi je editor zvětšený (980px)
+   - na 1024×768 je to zbytečně velké → zmenšíme
+   ========================================================= */
+
+body.screen-compact #modal-product-editor.admin-products-edit .modal-content{
+  width: min(760px, 96vw) !important;
+  max-width: 760px !important;
+  max-height: 92vh !important;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .modal-header{
+  padding: 16px 18px !important;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .modal-header h2{
+  font-size: 1.9rem !important;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .icon-close{
+  width: 44px;
+  height: 44px;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .prod-editor-pad{
+  padding: 14px 16px 12px !important;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .prod-form{
+  gap: 12px !important;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .input{
+  height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 1.02rem;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .checkbox-field label{
+  padding: 12px 12px;
+  border-radius: 12px;
+  font-size: 0.98rem;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .prod-editor-actions{
+  padding-top: 10px;
+}
+
+body.screen-compact #modal-product-editor.admin-products-edit .big-btn{
+  padding: 13px 16px;
+  font-size: 1.02rem;
+  border-radius: 14px;
+}
+
+/* Extra pro 4:3 – ještě o chlup menší */
+body.screen-compact.aspect-4x3 #modal-product-editor.admin-products-edit .modal-content{
+  width: min(720px, 96vw) !important;
+  max-width: 720px !important;
+}
+body.screen-compact.aspect-4x3 #modal-product-editor.admin-products-edit .modal-header h2{
+  font-size: 1.75rem !important;
+}
+body.screen-compact.aspect-4x3 #modal-product-editor.admin-products-edit .input{
+  height: 46px;
+  font-size: 0.98rem;
+}

@@ -1,0 +1,48 @@
+/* ===========================================
+   Offline icons (FontAwesome-like classes)
+   - no internet needed (Electron friendly)
+   - uses SVG masks (currentColor)
+   Covers only icons used in this project.
+   =========================================== */
+
+.fas, .far, .fa-solid, .fa-regular, .fa {
+  display: inline-block;
+  line-height: 1;
+  font-style: normal;
+  vertical-align: -0.125em;
+}
+
+/* Icon glyph */
+.fas::before, .far::before, .fa-solid::before, .fa-regular::before, .fa::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+/* Map FA class -> local SVG */
+.fa-cog::before { -webkit-mask-image: url("../icons/fa-lite/cog.svg"); mask-image: url("../icons/fa-lite/cog.svg"); }
+.fa-clock::before { -webkit-mask-image: url("../icons/fa-lite/clock.svg"); mask-image: url("../icons/fa-lite/clock.svg"); }
+.fa-file-invoice::before { -webkit-mask-image: url("../icons/fa-lite/file-invoice.svg"); mask-image: url("../icons/fa-lite/file-invoice.svg"); }
+.fa-ban::before { -webkit-mask-image: url("../icons/fa-lite/ban.svg"); mask-image: url("../icons/fa-lite/ban.svg"); }
+.fa-user::before { -webkit-mask-image: url("../icons/fa-lite/user.svg"); mask-image: url("../icons/fa-lite/user.svg"); }
+.fa-times::before { -webkit-mask-image: url("../icons/fa-lite/times.svg"); mask-image: url("../icons/fa-lite/times.svg"); }
+.fa-hourglass-half::before { -webkit-mask-image: url("../icons/fa-lite/hourglass-half.svg"); mask-image: url("../icons/fa-lite/hourglass-half.svg"); }
+
+.fa-lock::before { -webkit-mask-image: url("../icons/fa-lite/lock.svg"); mask-image: url("../icons/fa-lite/lock.svg"); }
+.fa-cash-register::before { -webkit-mask-image: url("../icons/fa-lite/cash-register.svg"); mask-image: url("../icons/fa-lite/cash-register.svg"); }
+.fa-delete-left::before { -webkit-mask-image: url("../icons/fa-lite/delete-left.svg"); mask-image: url("../icons/fa-lite/delete-left.svg"); }
+
+.fa-chart-column::before { -webkit-mask-image: url("../icons/fa-lite/chart-column.svg"); mask-image: url("../icons/fa-lite/chart-column.svg"); }
+.fa-file-export::before { -webkit-mask-image: url("../icons/fa-lite/file-export.svg"); mask-image: url("../icons/fa-lite/file-export.svg"); }
+
+.fa-credit-card::before { -webkit-mask-image: url("../icons/fa-lite/credit-card.svg"); mask-image: url("../icons/fa-lite/credit-card.svg"); }
+.fa-money-bill::before { -webkit-mask-image: url("../icons/fa-lite/money-bill.svg"); mask-image: url("../icons/fa-lite/money-bill.svg"); }
+.fa-tag::before { -webkit-mask-image: url("../icons/fa-lite/tag.svg"); mask-image: url("../icons/fa-lite/tag.svg"); }

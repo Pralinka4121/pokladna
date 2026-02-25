@@ -1,0 +1,831 @@
+/* --- LOGIN PIN (start screen) --- */
+
+/* Jemnější tmavé pozadí + lehký blur (moderní, ale není to kopie). */
+#modal-login-pin.modal{
+    background: radial-gradient(1200px 600px at 50% 10%, rgba(34, 197, 94, 0.18), transparent 60%),
+                radial-gradient(900px 500px at 15% 70%, rgba(56, 189, 248, 0.16), transparent 55%),
+                rgba(0,0,0,0.78);
+    backdrop-filter: blur(6px);
+}
+
+.login-pin-box {
+    max-width: 420px;
+    width: min(92vw, 420px);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, #111827 0%, #0b1220 100%);
+}
+
+.login-pin-head{
+    padding: 18px 18px 12px 18px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.login-pin-icon{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+}
+
+.login-pin-icon i{
+    font-size: 1.35rem;
+    color: rgba(255,255,255,0.92);
+}
+
+.login-pin-title{
+    color: rgba(255,255,255,0.95);
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    font-size: 1.35rem;
+}
+
+.login-pin-subtitle{
+    margin-top: 4px;
+    color: rgba(255,255,255,0.70);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.login-pin-body{
+    padding: 14px 18px 18px 18px;
+}
+
+.login-pin-user {
+    text-align: center;
+    font-weight: 800;
+    color: rgba(255,255,255,0.78);
+    min-height: 18px;
+    margin-bottom: 10px;
+}
+
+.login-pin-display {
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.92);
+    border: 2px solid rgba(56, 189, 248, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+    color: #0b1220;
+}
+
+.login-pin-msg {
+    text-align: center;
+    font-weight: 800;
+    color: #ff5a6a;
+    min-height: 18px;
+    margin-bottom: 12px;
+}
+
+/* 4 sloupce: 1–9 (3 sloupce) + akce vpravo, OK je větší. */
+.login-pin-pad{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.login-key {
+    height: 60px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.92);
+    font-size: 1.35rem;
+    font-weight: 900;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25);
+}
+
+.login-key:active {
+    transform: translateY(1px);
+}
+
+.login-key-danger {
+    background: rgba(255, 90, 106, 0.14);
+    border: 1px solid rgba(255, 90, 106, 0.30);
+    color: rgba(255,255,255,0.95);
+    font-size: 1.05rem;
+    letter-spacing: 0.2px;
+}
+
+.login-key-back {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: rgba(255,255,255,0.95);
+}
+
+.login-key-back i{
+    font-size: 1.25rem;
+}
+
+.login-key-enter{
+    height: 130px; /* 2 řádky */
+    grid-row: span 2;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.95), rgba(34, 197, 94, 0.90));
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #061019;
+    font-weight: 1000;
+    letter-spacing: 0.6px;
+}
+
+.login-key-ghost{
+    background: transparent;
+    border: 1px dashed rgba(255,255,255,0.10);
+    box-shadow: none;
+}
+
+
+
+/* Ukončit program (na PIN obrazovce) */
+.login-pin-extra-actions{ margin-top: 12px; display:flex; justify-content:center; }
+.login-exit-app{ width: 100%; height: 52px; border-radius: 14px; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.35); color: rgba(255,255,255,0.95); font-size: 1.05rem; font-weight: 900; letter-spacing: 0.2px; }
+.login-exit-app:active{ transform: translateY(1px); }
+
+/* ODHLÁSIT – stejné "pill" chování jako Zamčeno, jen červený akcent. */
+.logout-btn {
+    background: rgba(255, 90, 106, 0.14);
+    border: 2px solid rgba(255, 90, 106, 0.28);
+    color: rgba(255,255,255,0.95);
+}
+
+.logout-btn:hover{ filter: brightness(1.05); }
+
+/* ==========================================
+   SETTINGS – ÚČTENKY (moderní ostrý náhled)
+   ========================================== */
+
+.receipts-layout{
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.receipts-list{
+    flex: 1;
+    min-width: 420px;
+}
+
+.receipts-preview{
+    flex: 1;
+    min-width: 320px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.receipts-preview-header{
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.receipts-preview-area-wrap{
+    flex: 1;
+    background: #f3f4f6;
+    padding: 14px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#settings-receipt-preview-area{
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.receipts-preview-footer{
+    padding: 12px 14px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.settings-receipts-empty{
+    padding: 14px;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.btn-icon{
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-icon:hover{ background: #f9fafb; }
+
+.table-modern tr.is-selected{
+    background: rgba(0,120,212,0.07);
+}
+
+.table-modern tr.is-storno td{
+    color: #b42318;
+}
+
+@media (max-width: 980px){
+    .receipts-layout{ flex-direction: column; }
+    .receipts-list{ min-width: 0; }
+    .receipts-preview{ min-width: 0; }
+}
+
+/* ==========================================================
+   POS – ODLOŽENÉ NÁKUPY (v modalu-alert)
+   Úprava pouze grafiky. Aktivní jen když JS nastaví šířku 600px
+   (openParkedOrdersList) => selektor [style*="600px"].
+   ========================================================== */
+#modal-alert .modal-content[style*="600px"]{
+  width: min(960px, 92vw) !important;
+  max-width: 960px !important;
+  min-height: 560px;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.35) !important;
+  position: relative;
+}
+
+#modal-alert .modal-content[style*="600px"] .modal-header{
+  background: linear-gradient(180deg, #ffc83d 0%, #ffb900 100%) !important;
+  color: #111827 !important;
+  padding: 22px 26px !important;
+  font-size: 2.2rem !important;
+  font-weight: 900 !important;
+}
+
+/* tělo modalu – odložené nákupy */
+#modal-alert .modal-content[style*="600px"] .modal-body{
+  display: block !important;
+  padding: 22px 26px 140px 26px !important; /* místo pro spodní tlačítka */
+  text-align: left !important;
+  font-size: 1rem !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+
+/* Nadpis v obsahu */
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3{
+  margin: 0 0 18px 0 !important;
+  font-size: 2.1rem !important;
+  font-weight: 1000 !important;
+}
+
+/* Seznam (kontejner) */
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div{
+  background: #f3f4f6 !important;
+  border: 1px solid #e5e7eb !important;
+  padding: 14px !important;
+  border-radius: 16px !important;
+  max-height: 380px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Jedna karta odloženého nákupu */
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div > div{
+  border: 1px solid #e5e7eb !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06) !important;
+}
+
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div > div:last-child{
+  margin-bottom: 0 !important;
+}
+
+/* Texty v kartě */
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div > div > div:first-child > div:first-child{
+  font-size: 1.5rem !important;
+  font-weight: 900 !important;
+}
+
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div > div > div:first-child > div:last-child{
+  font-size: 1.1rem !important;
+  color: #6b7280 !important;
+  font-weight: 700 !important;
+}
+
+/* Akce v kartě (tlačítka) */
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div > div > div:last-child{
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+/* Načíst */
+#modal-alert .modal-content[style*="600px"] button[onclick^="restoreParkedOrder"]{
+  background: #2ecc71 !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  font-weight: 900 !important;
+  font-size: 1.1rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px rgba(46,204,113,0.25) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+#modal-alert .modal-content[style*="600px"] button[onclick^="restoreParkedOrder"]::after{
+  content: "⟳";
+  font-size: 1.2em;
+}
+
+/* Smazat */
+#modal-alert .modal-content[style*="600px"] button[onclick^="deleteParkedOrder"]{
+  background: #e74c3c !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  width: 72px !important;
+  padding: 14px 0 !important;
+  font-size: 1.3rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px rgba(231,76,60,0.25) !important;
+}
+
+/* Spodní bar – pozicování Zavřít do levé části */
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div + div{
+  position: absolute !important;
+  bottom: 26px !important;
+  left: 26px !important;
+  margin-top: 0 !important;
+  text-align: left !important;
+  z-index: 2 !important;
+}
+
+#modal-alert .modal-content[style*="600px"] #alert-msg-content h3 + div + div button{
+  background: #7f8c8d !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 16px 46px !important;
+  border-radius: 14px !important;
+  font-size: 1.5rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12) !important;
+}
+
+/* OK tlačítko vpravo – v modal footer */
+#modal-alert .modal-content[style*="600px"] .modal-footer{
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  padding: 22px 26px !important;
+  background: linear-gradient(180deg, rgba(241,241,241,0) 0%, #f1f1f1 40%, #f1f1f1 100%) !important;
+  text-align: right !important;
+  z-index: 1 !important;
+}
+
+#modal-alert .modal-content[style*="600px"] .modal-footer .big-btn{
+  background: #111827 !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 18px 54px !important;
+  border-radius: 14px !important;
+  font-size: 1.5rem !important;
+  font-weight: 900 !important;
+  min-width: 240px !important;
+  box-shadow: 0 12px 26px rgba(17,24,39,0.25) !important;
+}
+
+
+/* =========================================================
+   DOCHÁZKA – TERMINÁL (UI v2)
+   Pouze vizuální úprava (bez zásahu do logiky)
+   ========================================================= */
+
+#modal-attendance-terminal .modal-content{
+  width: 1100px !important;
+  max-width: 96vw !important;
+  max-height: 92vh !important;
+  border-radius: 18px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+#modal-attendance-terminal .modal-header{
+  padding: 18px 22px;
+  background: linear-gradient(90deg, #111827 0%, #374151 100%);
+  color: #fff;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#modal-attendance-terminal .modal-header span:first-child{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+#modal-attendance-terminal .close-x{
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: linear-gradient(#fbbf24, #f59e0b);
+  color: #111827;
+  font-size: 30px;
+  font-weight: 1000;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+#modal-attendance-terminal .close-x:hover{ filter: brightness(0.97); }
+#modal-attendance-terminal .close-x:active{ transform: scale(0.98); }
+
+#modal-attendance-terminal .modal-body{
+  padding: 22px !important;
+  background: linear-gradient(#ffffff, #f1f5f9);
+  overflow: auto;
+}
+
+/* Layout (grid) – pravá část má akce + stav + „Kdo je v práci“ */
+#modal-attendance-terminal .att-container{
+  display: grid !important;
+  grid-template-columns: 420px 1fr;
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas:
+    "disp actions"
+    "key  actions"
+    "key  msg"
+    "key  who";
+  gap: 22px;
+  align-items: start;
+  height: auto !important;
+}
+
+#modal-attendance-terminal .att-left,
+#modal-attendance-terminal .att-right{
+  display: contents;
+}
+
+/* PIN display */
+#modal-attendance-terminal .att-display{
+  grid-area: disp;
+  height: 78px;
+  border-radius: 16px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 1px 2px rgba(0,0,0,0.06);
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 10px;
+}
+
+/* Keypad */
+#modal-attendance-terminal .att-keypad{
+  grid-area: key;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+}
+
+#modal-attendance-terminal .att-key{
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #f8fafc;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+  font-size: 2.2rem;
+  font-weight: 900;
+  padding: 18px 10px;
+}
+
+#modal-attendance-terminal .att-key:active{
+  transform: translateY(1px);
+  background: #e2e8f0;
+}
+
+/* Action buttons */
+#modal-attendance-terminal .att-actions{
+  grid-area: actions;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 0;
+}
+
+#modal-attendance-terminal .att-btn{
+  border-radius: 18px;
+  font-weight: 1000;
+  font-size: 1.75rem;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.18);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  height: 108px;
+  line-height: 1.15;
+}
+
+/* jemné doladění emoji/ikony na prvním řádku */
+#modal-attendance-terminal .att-btn br{ line-height: 1.0; }
+
+#modal-attendance-terminal .att-btn-in{ background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); }
+#modal-attendance-terminal .att-btn-out{ background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); }
+#modal-attendance-terminal .att-btn-lunch-start{ background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); }
+#modal-attendance-terminal .att-btn-lunch-end{ background: linear-gradient(180deg, #d97706 0%, #b45309 100%); }
+
+/* Status message – jméno po přihlášení */
+#modal-attendance-terminal #att-message{
+  grid-area: msg;
+  margin: 0;
+  height: auto;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.88);
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  font-size: 1.35rem;
+  font-weight: 1000;
+  text-align: left;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Kdo je v práci */
+#modal-attendance-terminal .att-btn-who{
+  grid-area: who;
+  margin: 0 !important;
+  height: 92px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1.7rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.14);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+/* Responsive – na menších šířkách se to složí pod sebe */
+@media (max-width: 980px){
+  #modal-attendance-terminal .att-container{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "disp"
+      "key"
+      "actions"
+      "msg"
+      "who";
+  }
+  #modal-attendance-terminal .att-btn{ height: 96px; }
+}
+
+
+/* ================================
+   Výběr zákazníka – DOTYKOVÉ HLEDÁNÍ (split: seznam + klávesnice)
+   ================================ */
+.customer-select-modal{
+    width: 92%;
+    max-width: 980px;
+    height: 80%;
+}
+.customer-select-body{
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+.customer-select-left{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.cust-search-input{
+    padding: 20px;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    border: 2px solid #0078d4;
+    border-radius: 8px;
+}
+.cust-deselect-btn{
+    padding: 15px;
+    background: #e81123;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: none;
+}
+.customer-list-container{
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background: white;
+}
+.customer-select-right{
+    width: 360px;
+    flex: 0 0 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.cust-pad-grid{
+    display: grid;
+    gap: 12px;
+}
+.cust-pad-grid-num{
+    grid-template-columns: repeat(3, 1fr);
+}
+.cust-pad-grid-alpha{
+    grid-template-columns: repeat(6, 1fr);
+}
+#cust-search-pad .num-pad-btn{
+    padding: 18px;
+    font-size: 1.8rem;
+}
+#cust-search-pad #cust-pad-alpha .num-pad-btn{
+    padding: 14px;
+    font-size: 1.25rem;
+}
+.cust-pad-actions{
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+.cust-pad-action-btn{
+    flex: 1;
+    padding: 14px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: var(--success);
+    color: white;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+}
+.cust-pad-action-btn.secondary{
+    background: #6c757d;
+}
+.cust-pad-action-btn:active{
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* Menší obrazovky – klávesnici dáme pod seznam (nezavazí) */
+@media (max-width: 900px){
+    .customer-select-modal{ max-width: 650px; height: 90%; }
+    .customer-select-body{ flex-direction: column; }
+    .customer-select-right{ width: 100%; flex: 0 0 auto; }
+}
+
+/* ================================
+   Nastavení – Zákazníci: DOTYKOVÁ klávesnice (split: tabulka + klávesnice)
+   ================================ */
+.settings-customers-split{
+  display:flex;
+  gap:12px;
+  align-items: stretch;
+}
+.settings-customers-left{
+  flex:1;
+  min-width:0;
+}
+
+/* Ladění velikosti tlačítek v klávesnici pro Nastavení > Zákazníci */
+#settings-cust-search-pad{
+  margin-top:10px;
+}
+#settings-cust-search-pad .num-pad-btn{
+  padding: 18px;
+  font-size: 1.8rem;
+}
+#settings-cust-search-pad #settings-cust-pad-alpha .num-pad-btn{
+  padding: 14px;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 900px){
+  .settings-customers-split{ flex-direction: column; }
+  #settings-cust-search-pad{ width: 100% !important; flex: 0 0 auto !important; }
+}
+
+/* ================================
+   Globální dotyková klávesnice (dock vpravo)
+   - Otevírá se jen při TAPu do input/textarea
+   - Číselník + abeceda + Zavřít
+   ================================ */
+.touch-dock-kb{
+  position: fixed;
+  top: 88px;
+  /*
+    Posun mírně doleva – na některých dotykových displejích (overscan / ořez)
+    nebyl poslední sloupec tlačítek vidět.
+    Uživatel si navíc může klávesnici přetáhnout.
+  */
+  right: 48px;
+  /*
+    Pozn.: abecední režim má 6 sloupců tlačítek.
+    Na některých displejích se poslední sloupec tlačítek vykreslil mimo bílé pozadí.
+    Zvětšíme proto šířku tak, aby se celý grid vešel (pozadí bude stejné vlevo i vpravo).
+    Uživatel si navíc může klávesnici přetáhnout a pozice se ukládá.
+  */
+  width: 420px;
+  max-width: 52vw;
+  display: none;
+  flex-direction: column;
+  background: rgba(255,255,255,0.98);
+  border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+  padding: 14px;
+  z-index: 999999;
+  backdrop-filter: blur(6px);
+}
+
+.touch-dock-kb-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom: 10px;
+  /* umožní přetažení klávesnice prstem */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.touch-dock-kb.touch-dock-dragging .touch-dock-kb-header{
+  cursor: grabbing;
+}
+
+.touch-dock-kb-title{
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: .2px;
+  color: #111;
+}
+
+.touch-dock-kb-close{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.touch-dock-kb-close:active{ transform: translateY(2px); }
+
+#touch-dock-kb .num-pad-btn{
+  padding: 18px;
+  font-size: 1.8rem;
+}
+
+#touch-dock-kb #touch-dock-pane-alpha .num-pad-btn{
+  padding: 14px;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 900px){
+  .touch-dock-kb{
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+    top: auto;
+    bottom: 12px;
+  }
+}

@@ -1,0 +1,23 @@
+Verze 29 - dashboard
+
+OK ✅ zkusil jsem úplně jiný přístup: Dashboard grafy už nekreslím do canvasu, ale jako SVG.
+
+To je hlavní důvod, proč to bude ostré i na horších displejích a při Windows škálování (125% / 150%) – SVG se nedeformuje jako canvas a text/čáry jsou výrazně čitelnější.
+
+✅ Opravil jsem jen dashboard a upravil jsem pouze soubor dashboard.js (HTML ani strukturu souborů jsem neměnil).
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+Verze 28 - úprava tiskárny
+
+Hotovo ✅ Přidal jsem do Nastavení → Tiskárna hned na začátek Výběr tiskárny (rozbalovací seznam).
+
+Důležité: v běžném prohlížeči (Live Server) nejde vypsat nainstalované Windows tiskárny. Proto je to udělané tak, že:
+
+v prohlížeči se ukáže informace „dostupné až ve Windows aplikaci (Electron)“
+
+v Electronu (až ho budeme mít) se dropdown automaticky naplní přes window.electronAPI.getPrinters()
+
+vybraná tiskárna se ukládá do state.settings.printerDeviceName a zůstane uložená
+
+---------------------------------------------------------------------------------------------------------------------------------

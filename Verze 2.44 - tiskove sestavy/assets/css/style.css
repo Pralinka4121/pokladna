@@ -1,0 +1,20 @@
+/* ===================================================================
+   BACKWARDS COMPATIBILITY
+   style.css was split into multiple files under assets/css/split/.
+   Keep this file so older builds referencing assets/css/style.css still work.
+   =================================================================== */
+
+@import url("split/01_base.css");
+@import url("split/02_modals.css");
+@import url("split/03_attendance_terminal.css");
+@import url("split/04_pay_grid.css");
+@import url("split/05_settings.css");
+@import url("split/06_settings_attendance_summary.css");
+@import url("split/07_dashboard.css");
+@import url("split/08_products_ui.css");
+@import url("split/09_products_toolbar.css");
+@import url("split/10_touch_close_button.css");
+@import url("split/11_keypad.css");
+@import url("split/12_categories.css");
+@import url("split/13_license_menu.css");
+@import url("split/14_login_pin_and_more.css");

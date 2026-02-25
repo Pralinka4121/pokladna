@@ -1,0 +1,487 @@
+/* ======================================================================
+   DASHBOARD (MANAŽERSKÝ PŘEHLED) – V4
+   - izolované styly jen pro novou dashboard obrazovku
+   - nesahá na zbytek POS / Adminu
+   ====================================================================== */
+
+.dashv4{
+  width:100%;
+  box-sizing:border-box;
+  --dash-bg:#f3f4f6;
+  --dash-surface:#ffffff;
+  --dash-border:#e5e7eb;
+  --dash-text:#1f2937;
+  --dash-muted:#6b7280;
+  --dash-primary:#2563eb;
+  --dash-shadow:0 1px 2px rgba(0,0,0,0.04);
+
+  background:var(--dash-bg);
+  border:1px solid var(--dash-border);
+  border-radius:12px;
+  overflow:hidden;
+
+  /* aby dashboard držel layout a tabulka/scroll fungovaly */
+  height:100%;
+  min-height:720px;
+
+  display:flex;
+  flex-direction:column;
+}
+
+/* --- Header --- */
+.dashv4-header{
+  position:relative;
+  z-index:5;
+  min-height:64px;
+  height:auto;
+background:var(--dash-surface);
+  border-bottom:1px solid var(--dash-border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  /* trochu víc prostoru dole – na POS se u selectů občas "ořezával" spodní okraj */
+  padding:14px 16px 16px 16px;
+  gap:16px;
+  row-gap:10px;
+  flex-wrap:wrap;
+  flex:0 0 auto;
+}
+
+.dashv4-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:240px;
+}
+
+.dashv4-icon{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  background:#eff6ff;
+  color:var(--dash-primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+
+.dashv4-h1{
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:0.02em;
+  color:var(--dash-text);
+}
+
+/* --- Controls --- */
+.dashv4-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+
+  margin-left:auto;
+  justify-content:flex-end;
+}
+
+.dashv4-seg{
+  display:flex;
+  background:#f3f4f6;
+  border:1px solid var(--dash-border);
+  border-radius:10px;
+  padding:4px;
+}
+
+.dashv4-seg button{
+  border:0;
+  background:transparent;
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:900;
+  cursor:pointer;
+  color:var(--dash-muted);
+  transition:all 120ms ease;
+  user-select:none;
+}
+
+.dashv4-seg button.active{
+  background:#fff;
+  color:var(--dash-primary);
+  border:1px solid var(--dash-border);
+  box-shadow:var(--dash-shadow);
+}
+
+.dashv4-seg button:active{
+  transform:scale(0.98);
+}
+
+.dashv4-select{
+  /* dotyk + platformy: fixní height + nulový vertical padding může na některých POS (Windows) oříznout obsah */
+  min-height:44px;
+  height:auto;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  padding:10px 12px;
+  font-weight:900;
+  font-size:15px;
+  line-height:1.1;
+  background:#fff;
+  cursor:pointer;
+  box-shadow:var(--dash-shadow);
+  outline:none;
+}
+
+.dashv4-select:focus{
+  border-color:#93c5fd;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.18);
+}
+
+.dashv4-select-month{
+  min-width:120px;
+  color:var(--dash-primary);
+}
+
+/* --- Body layout --- */
+.dashv4-body{
+  flex:1 1 auto;
+  display:flex;
+  gap:16px;
+  padding:16px;
+  overflow:hidden;
+}
+
+.dashv4-left{
+  flex:1 1 0;
+display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:0;
+}
+
+.dashv4-right{
+  flex:0 1 360px;
+  width:360px;
+display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:280px;
+  max-width:440px;
+}
+
+/* --- Cards --- */
+.dashv4-card{
+  background:var(--dash-surface);
+  border:1px solid var(--dash-border);
+  border-radius:12px;
+  box-shadow:var(--dash-shadow);
+  overflow:hidden;
+}
+
+.dashv4-cardhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px 8px 14px;
+  gap:10px;
+}
+
+.dashv4-cardtitle{
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--dash-muted);
+}
+
+.dashv4-unit{
+  font-size:12px;
+  font-weight:900;
+  padding:4px 8px;
+  border-radius:8px;
+  background:#eff6ff;
+  color:#1d4ed8;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* --- Chart card --- */
+.dashv4-card-chart{
+  flex:0 0 35%;
+  display:flex;
+  flex-direction:column;
+  min-height:240px;
+}
+
+.dashv4-chart{
+  flex:1 1 auto;
+  padding:0 14px 14px 14px;
+  min-height:0;
+}
+
+.dashv4-chart canvas{
+  width:100% !important;
+  height:100% !important;
+}
+
+/* --- Table card --- */
+.dashv4-card-table{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  min-height:260px;
+}
+
+.dashv4-table-head{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;
+  padding:12px 14px;
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--dash-muted);
+  background:#f9fafb;
+  border-bottom:1px solid var(--dash-border);
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+
+.dashv4-th-right{ text-align:right; }
+.dashv4-th-cash{ color:#16a34a; }
+.dashv4-th-card{ color:#7c3aed; }
+.dashv4-th-credit{ color:#f59e0b; }
+
+.dashv4-table-body{
+  flex:1 1 auto;
+  overflow-y:auto;
+  min-height:0;
+}
+
+.dashv4-row{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;
+  padding:12px 14px;
+  border-bottom:1px solid #f3f4f6;
+  align-items:center;
+  cursor:pointer;
+  transition:background 140ms ease;
+}
+
+.dashv4-row:nth-child(even){
+  background:rgba(249,250,251,0.5);
+}
+
+.dashv4-row:hover{
+  background:#eff6ff;
+}
+
+.dashv4-row.is-weekend{
+  background:rgba(254,242,242,0.55);
+  border-left:4px solid #f87171;
+  padding-left:10px;
+}
+
+.dashv4-row.is-weekend:hover{
+  background:rgba(254,242,242,0.9);
+}
+
+.dashv4-cell-date{
+  font-weight:900;
+  color:var(--dash-text);
+}
+
+.dashv4-row:hover .dashv4-cell-date{
+  color:var(--dash-primary);
+}
+
+.dashv4-cell-total{
+  text-align:right;
+  font-weight:900;
+  font-size:16px;
+  color:#111827;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dashv4-cell-pay{
+  text-align:right;
+  font-weight:800;
+  color:#6b7280;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dashv4-empty{
+  padding:22px 14px;
+  color:#94a3b8;
+  font-weight:900;
+  text-align:center;
+}
+
+/* --- Categories card --- */
+.dashv4-card-cats{
+  flex:1 1 auto;
+}
+
+.dashv4-cats{
+  padding:0 14px 14px 14px;
+  overflow-y:auto;
+  max-height:520px;
+}
+
+.dashv4-cat{
+  margin-top:14px;
+}
+
+.dashv4-cat:first-child{
+  margin-top:10px;
+}
+
+.dashv4-cat-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.dashv4-cat-name{
+  font-weight:900;
+  color:var(--dash-text);
+}
+
+.dashv4-cat-val{
+  font-weight:900;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dashv4-cat-bar-bg{
+  width:100%;
+  height:10px;
+  background:#f3f4f6;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.dashv4-cat-bar{
+  height:10px;
+  border-radius:999px;
+}
+
+/* --- Summary card --- */
+.dashv4-card-summary{
+  flex:0 0 auto;
+  padding:16px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  justify-content:space-between;
+}
+
+.dashv4-summary{
+  text-align:center;
+}
+
+.dashv4-summary-label{
+  color:var(--dash-muted);
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.dashv4-summary-value{
+  font-size:34px;
+  font-weight:900;
+  color:var(--dash-text);
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  letter-spacing:-0.02em;
+}
+
+.dashv4-badges{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.dashv4-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  border:1px solid transparent;
+  user-select:none;
+}
+
+.dashv4-badge.cash{
+  background:#dcfce7;
+  color:#15803d;
+  border-color:#bbf7d0;
+}
+
+.dashv4-badge.card{
+  background:#f3e8ff;
+  color:#6d28d9;
+  border-color:#e9d5ff;
+}
+
+.dashv4-badge.credit{
+  background:#ffedd5;
+  color:#c2410c;
+  border-color:#fed7aa;
+}
+
+.dashv4-export{
+  width:100%;
+  height:54px;
+  border:0;
+  border-radius:12px;
+  background:#111827;
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  box-shadow:0 10px 22px rgba(0,0,0,0.12);
+  transition:all 120ms ease;
+}
+
+.dashv4-export:hover{
+  background:#0b1220;
+}
+
+.dashv4-export:active{
+  transform:scale(0.98);
+}
+
+/* --- Scrollbar (Chrome/Electron) --- */
+.custom-scroll::-webkit-scrollbar{ width:6px; height:6px; }
+.custom-scroll::-webkit-scrollbar-track{ background:transparent; }
+.custom-scroll::-webkit-scrollbar-thumb{ background:#cbd5e1; border-radius:10px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover{ background:#94a3b8; }
+
+/* --- Responsivní fallback --- */
+@media (max-width: 1100px){
+  .dashv4-body{
+    flex-direction:column;
+    overflow:auto;
+  }
+  .dashv4-left{ flex:1 1 auto; }
+  .dashv4-right{
+    flex:1 1 auto;
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+  .dashv4-card-chart{ min-height:220px; }
+}
+
+
+/* Dashboard tab should use full height of settings area */
+#tab-dashboard.tab-content.active{ display:flex; flex-direction:column; height:100%; }
+#tab-dashboard.tab-content{ height:100%; }
+#tab-dashboard .dashv4{ flex:1 1 auto; min-height:0; }

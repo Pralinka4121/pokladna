@@ -1,0 +1,61 @@
+/* --- Numeric keypad (touch) --- */
+.num-pad-display{
+  height:56px;
+  border:2px solid #e6e6e6;
+  border-radius:12px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:0 14px;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.num-pad-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;
+  margin-top:12px;
+}
+.num-pad-btn {
+    padding: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #eee;
+    transition: 0.1s;
+    cursor: pointer;
+    color: var(--dark);
+}
+.num-pad-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+    background: #f0f0f0;
+}
+.num-pad-btn.secondary {
+    background: #f1f2f6;
+    color: #555;
+}
+.num-pad-key{
+  height:64px;
+  border:none;
+  border-radius:14px;
+  background:#f1f3f5;
+  font-size:24px;
+  font-weight:800;
+  cursor:pointer;
+}
+.num-pad-key:active{ transform:scale(0.98); }
+.num-pad-key.secondary{ background:#e9ecef; }
+
+/* Make settings customer search input visually consistent */
+#settings-customers-search{
+  height:42px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  padding:0 12px;
+  font-size:16px;
+}

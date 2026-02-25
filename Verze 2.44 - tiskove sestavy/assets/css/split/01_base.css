@@ -1,0 +1,88 @@
+/* --- ZÁKLAD --- */
+:root { --primary: #0078d4; --success: #107c10; --danger: #e81123; --dark: #201f1e; --light: #f3f2f1; --warning: #ffb900; --purple: #8e44ad; }
+body { font-family: 'Segoe UI', sans-serif; margin: 0; height: 100vh; display: flex; overflow: hidden; background: #eef2f5; }
+* { box-sizing: border-box; }
+button { cursor: pointer; border: none; font-family: inherit; transition: 0.2s; }
+button:active { transform: scale(0.98); }
+
+/* --- LEVÝ PANEL --- */
+.sidebar { width: 30%; background: white; display: flex; flex-direction: column; border-right: 1px solid #ccc; z-index: 5; }
+.cart-list { flex: 1; overflow-y: auto; padding: 10px; border-top: none; }
+.cart-item { display: flex; justify-content: space-between; padding: 12px; border-bottom: 1px solid #eee; align-items: center; cursor: pointer; transition: background 0.2s; border-radius: 4px; }
+.cart-item:hover { background-color: #e8f6ff; }
+.cart-item-info { flex: 1; }
+.cart-item-price { font-weight: bold; font-size: 1.1rem; }
+.item-discount-tag { font-size: 0.8rem; color: var(--danger); background: #ffe6e6; padding: 2px 5px; border-radius: 4px; margin-left: 5px; }
+.action-panel { padding: 15px; background: #f8f9fa; border-top: 2px solid #ddd; }
+#active-cust-credit-display { text-align: right; font-size: 0.9rem; color: var(--success); font-weight: bold; height: 1.2em; margin-bottom: 5px; }
+.total-display { font-size: 2.2rem; font-weight: bold; text-align: right; margin-bottom: 15px; color: var(--dark); }
+.main-btn-group { display: flex; gap: 10px; margin-bottom: 10px; }
+.pay-btn { flex: 1.5; background: var(--success); color: white; padding: 20px; font-size: 1.3rem; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 6px rgba(16, 124, 16, 0.2); }
+.storno-btn { flex: 1; background: var(--danger); color: white; padding: 20px; font-size: 1rem; border-radius: 8px; font-weight: bold; }
+.customer-btn { flex: 1.2; background: #95a5a6; color: white; padding: 10px; font-size: 1rem; border-radius: 8px; font-weight: bold; white-space: normal; line-height: 1.1; display:flex; align-items:center; justify-content:center; text-align:center; }
+.customer-btn.active { background: var(--primary); box-shadow: 0 4px 6px rgba(0, 120, 212, 0.3); }
+.func-btn { flex: 1; background: var(--dark); color: white; border-radius: 8px; font-weight: bold; font-size: 1rem; padding: 15px; }
+.settings-btn { background: #7f8c8d; }
+.attendance-btn { background: #2c3e50; }
+
+/* --- PRAVÝ PANEL --- */
+.main-content { flex: 1; display: flex; flex-direction: column; padding: 15px; }
+.top-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; min-height: 50px; flex: 1; }
+.cat-btn { padding: 0 20px; background: #bdc3c7; border-radius: 6px; font-weight: bold; color: var(--dark); font-size: 1rem; white-space: nowrap; transition: 0.2s; height: 45px; }
+.cat-btn:hover { background: #aeb6bf; }
+.cat-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 6px rgba(0, 120, 212, 0.3); }
+.page-controls{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.page-btn{ height:45px; min-width:48px; padding:0 14px; border-radius:10px; background:#e5e7eb; color:#111; font-weight:900; font-size:1.1rem; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+.page-btn:active{ transform:scale(0.98); }
+.page-btn:disabled{ opacity:0.35; cursor:default; box-shadow:none; }
+.page-indicator{ min-width:72px; height:45px; padding:0 10px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; background:rgba(255,255,255,0.85); border:1px solid rgba(0,0,0,0.08); color:var(--dark); }
+
+.edit-controls { display: flex; gap: 10px; margin-left: auto; flex-shrink:0; }
+.edit-btn { padding: 0 15px; height: 45px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+.edit-btn.off { background: #95a5a6; color: white; }
+.edit-btn.on { background: var(--warning); color: var(--dark); animation: pulse 2s infinite; }
+.spacer-btn { background: var(--dark); color: white; }
+
+.product-grid { display: grid; gap: 15px; overflow-y: auto; align-content: stretch; flex: 1; padding: 5px; }
+.product-card { background: white; padding: 5px; border-radius: 8px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.15); height: 100%; min-height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.1s; border: 1px solid rgba(0,0,0,0.1); overflow: hidden; position: relative; user-select: none; }
+.product-card:active { transform: scale(0.98); opacity: 0.9; }
+.product-card.draggable { 
+  cursor: grab; 
+  border: 2px dashed #aaa;
+  /* Dotykové panely: zabráníme scroll/pan gesture při přesouvání */
+  touch-action: none;
+}
+.product-card.dragging { opacity: 0.5; border: 2px dashed var(--primary); transform: scale(0.95); }
+.product-card.drag-over { border: 3px solid var(--success); transform: scale(1.05); z-index: 10; }
+.product-card.spacer { background: transparent; border: 1px dashed #ccc; box-shadow: none; opacity: 0.3; }
+
+.prod-img-container {
+    /*
+      Obrázek na tlačítku produktu má vyplnit horní část „od kraje ke kraji“.
+      Ponecháme původní padding karty pro text dole, ale obrázek necháme
+      „přetéct“ přes padding (karta má padding: 5px) tak, aby byl flush s okrajem.
+    */
+    width: calc(100% + 10px);
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    margin: -5px -5px 5px -5px;
+    overflow: hidden;
+}
+
+.prod-img-element {
+    width: 100%;
+    height: 100%;
+    /*
+      Bez ořezu: vždy zobrazíme celý obrázek.
+      (Dříve bylo `cover`, které široké fotky ořezávalo.)
+    */
+    object-fit: contain;
+    object-position: center top;
+    display: block;
+}
+.prod-content { width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; line-height: 1.2; padding-bottom: 5px; }
+.prod-name { font-weight: bold; font-size: 1.1rem; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+.prod-price { font-weight: bold; font-size: 1.2rem; opacity: 0.9; }

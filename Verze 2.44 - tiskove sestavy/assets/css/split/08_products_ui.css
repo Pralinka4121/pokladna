@@ -1,0 +1,333 @@
+/* --- Modern Settings Products UI --- */
+.settings-section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px 0;}
+.muted{color:#6b7280;font-size:0.9em;}
+.settings-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04);}
+.settings-toolbar .field{display:flex;flex-direction:column;gap:6px;min-width:220px;}
+.settings-toolbar label{font-size:0.8em;color:#6b7280;}
+.settings-toolbar input,.settings-toolbar select{padding:10px 12px;border-radius:12px;border:1px solid #e5e7eb;font-size:0.95em;outline:none;}
+.settings-toolbar input:focus,.settings-toolbar select:focus{border-color:rgba(0,120,212,0.55);box-shadow:0 0 0 4px rgba(0,120,212,0.12);}
+.settings-toolbar-right{display:flex;align-items:center;gap:10px;}
+.btn{border:none;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;}
+.btn-warning{background:#f59e0b;color:#fff;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-success{background:var(--success);color:#fff;}
+.btn-outline{background:#fff;border:1px solid #e5e7eb;color:#111827;}
+.btn-outline:hover{background:#f9fafb;}
+.table-wrap{background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:auto;max-height:58vh;box-shadow:0 6px 18px rgba(0,0,0,0.04);}
+.table-modern{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;}
+.table-modern th{position:sticky;top:0;background:#f8fafc;z-index:2;font-size:0.85em;color:#374151;text-align:left;border-bottom:1px solid #e5e7eb;padding:10px;}
+.table-modern td{border-bottom:1px solid #f1f5f9;padding:8px 10px;vertical-align:middle;}
+.table-modern tr:hover td{background:#fafafa;}
+.table-modern input,.table-modern select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid #e5e7eb;font-size:0.92em;}
+.table-modern input[type=number]{text-align:right;}
+.table-modern .cell-tight{max-width:90px;}
+.table-modern .cell-small{max-width:70px;}
+.table-modern .actions{white-space:nowrap;}
+@media (max-width: 900px){
+  .settings-toolbar .field{min-width:180px;}
+  .table-wrap{max-height:50vh;}
+}
+
+
+/* --- Modern products settings cards --- */
+.product-cards{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:12px;
+}
+.product-card-row{
+  background:#fff;
+  border:1px solid #e8e8e8;
+  border-radius:12px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+}
+.product-card-row .p-left{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.product-card-row .p-title{
+  font-weight:700;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.product-card-row .p-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  color:#666;
+  font-size:0.9em;
+}
+.p-pill{
+  background:#f3f4f6;
+  border:1px solid #e5e7eb;
+  border-radius:999px;
+  padding:2px 8px;
+  font-size:0.85em;
+}
+.product-card-row .p-actions{
+  display:flex;
+  gap:8px;
+}
+.icon-btn{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .05s ease, box-shadow .15s ease;
+}
+.icon-btn:active{ transform:scale(0.98); }
+.icon-btn.edit::before{ content:"✏️"; font-size:16px; }
+.icon-btn.delete::before{ content:"🗑️"; font-size:16px; }
+.icon-btn.copy::before{ content:"📋"; font-size:16px; }
+.icon-btn:hover{ box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+
+/* Product editor form */
+.prod-form{
+  display:grid;
+  grid-template-columns: 1.4fr 0.8fr 0.6fr;
+  gap:12px;
+  margin-top:12px;
+}
+.prod-form .field{ display:flex; flex-direction:column; gap:6px; }
+.prod-form label{ font-size:0.9em; color:#555; }
+.prod-image-area{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:10px;
+  border:1px dashed #ddd;
+  border-radius:12px;
+  background:#fafafa;
+}
+.prod-image-preview{
+  width:80px;
+  height:80px;
+  border-radius:12px;
+  object-fit:cover;
+  border:1px solid #eee;
+}
+
+/* Graphical close button */
+.icon-close{
+  width:36px;
+  height:36px;
+  border-radius:999px;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  cursor:pointer;
+  position:relative;
+}
+
+/* Touch-friendly input modal (cena/množství atd.) */
+#modal-input.touch-modal .modal-content{
+  width: min(92vw, 560px) !important;
+  max-width: 92vw !important;
+}
+#modal-input.touch-modal .modal-body{ padding: 22px !important; }
+.touch-big-input{
+  width: 100%;
+  font-size: 44px !important;
+  height: 72px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid #e5e7eb;
+}
+#modal-input.touch-modal .btn-large-dialog{
+  padding: 18px !important;
+  font-size: 22px !important;
+  border-radius: 14px;
+}
+
+/* Produkt editor – ať není na těsno ke kraji */
+.prod-editor-pad{ padding: 16px; }
+.prod-editor-actions{ margin: 0 0 6px 0; }
+.icon-close::before, .icon-close::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:16px;
+  height:2px;
+  background:#111;
+  transform-origin:center;
+}
+.icon-close::before{ transform: translate(-50%,-50%) rotate(45deg); }
+.icon-close::after{ transform: translate(-50%,-50%) rotate(-45deg); }
+.icon-close:hover{ box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+
+@media (max-width: 900px){
+  .prod-form{ grid-template-columns: 1fr; }
+}
+
+
+/* --- Products list table (Gemini style) --- */
+.products-table-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  overflow:hidden;
+}
+
+.products-table-scroll{
+  max-height:58vh;
+  overflow:auto;
+}
+
+.products-table{
+  width:100%;
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:0;
+  background:transparent;
+  box-shadow:none;
+}
+
+/* Stabilní šířky sloupců – aby Cena/DPH nebyly "až napravo" */
+.products-table th:nth-child(1),
+.products-table td:nth-child(1){
+  width:44%;
+}
+
+.products-table th:nth-child(2),
+.products-table td:nth-child(2){
+  width:140px;
+  text-align:right;
+}
+
+.products-table th:nth-child(3),
+.products-table td:nth-child(3){
+  width:200px;
+}
+
+.products-table th:nth-child(4),
+.products-table td:nth-child(4){
+  width:90px;
+  text-align:right;
+}
+
+.products-table th:nth-child(5),
+.products-table td:nth-child(5){
+  width:170px;
+}
+
+.products-table th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#f8fafc;
+  color:#64748b;
+  font-weight:800;
+  font-size:13px;
+  text-align:left;
+  padding:12px 14px;
+  border:0;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.products-table td{
+  padding:12px 14px;
+  border:0;
+  border-bottom:1px solid #f1f5f9;
+  vertical-align:middle;
+}
+
+.products-table tr:hover td{
+  background:#f9fafb;
+}
+
+.cell-right{
+  text-align:right;
+  white-space:nowrap;
+}
+
+.cell-actions{
+  width:160px;
+}
+
+.prod-name{
+  font-weight:800;
+  color:#111827;
+}
+
+.prod-sub{
+  margin-top:2px;
+  font-size:12px;
+  color:#94a3b8;
+  display:block;
+  line-height:1.25;
+}
+
+.prod-subline{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.vis-badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  background:#e2e8f0;
+  color:#334155;
+  border:1px solid rgba(0,0,0,0.05);
+}
+
+.vis-badge.hidden{
+  background:#ffe4e6;
+  color:#9f1239;
+}
+
+.cat-badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  background:#eef2ff;
+  color:#3730a3;
+  border:1px solid rgba(0,0,0,0.05);
+}
+
+.cat-badge[data-cat="Jídlo"]{ background:#fee2e2; color:#b91c1c; }
+.cat-badge[data-cat="Nápoje"]{ background:#dbeafe; color:#1d4ed8; }
+
+.row-actions{
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+}
+
+.row-actions .icon-btn{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+}
+
+.row-actions .icon-btn::before{
+  font-size:18px;
+}
+
+@media (max-width: 900px){
+  .products-table-scroll{ max-height:50vh; }
+  .cell-actions{ width:auto; }
+}

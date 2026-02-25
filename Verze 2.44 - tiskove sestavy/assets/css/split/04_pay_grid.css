@@ -1,0 +1,42 @@
+/* --- PAY GRID --- */
+.pay-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; height: 100%; padding: 30px; background: #f9f9f9; }
+.discount-section { display: flex; flex-direction: column; gap: 15px; }
+.discount-buttons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex: 1; }
+.custom-total-discount-wrapper { display: flex; flex-direction: column; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #ddd; margin-top: 10px; }
+.custom-total-discount-wrapper label { font-size: 0.9rem; font-weight: bold; color: var(--danger); margin-bottom: 5px; }
+.custom-total-discount-wrapper input { padding: 10px; font-size: 1.2rem; border: 2px solid #ddd; border-radius: 6px; text-align: center; font-weight: bold; }
+.method-section { display: flex; flex-direction: column; gap: 15px; }
+.pay-display-container { background: white; border: 2px solid #ddd; border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 10px; }
+.pay-label { font-size: 1rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+#pay-modal-total { font-size: 3.5rem; font-weight: bold; color: var(--dark); margin-top: 5px; }
+.big-btn { padding: 20px; font-size: 1.2rem; font-weight: bold; border-radius: 12px; border: 1px solid #ddd; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.big-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.big-btn.disc-opt.selected { border: 2px solid var(--primary); background: #e8f6ff; color: var(--primary); }
+.big-btn.method-cash { background: #f39c12; color: white; border: none; font-size: 1.4rem; }
+.big-btn.method-card { background: #8e44ad; color: white; border: none; font-size: 1.4rem; }
+
+/* KREDIT - plná šířka */
+.big-btn.method-credit { 
+    background: var(--purple); 
+    color: white; 
+    border: none; 
+    width: 100%; 
+    padding: 15px; 
+}
+
+.big-btn.back-btn { background: #95a5a6; color: white; border: none; margin-top: 20px; }
+.modal-cust-btn { background: #ecf0f1; border: 2px dashed #bdc3c7; color: #7f8c8d; }
+.modal-cust-btn.active { background: #d4e6f1; border: 2px solid var(--primary); color: var(--primary); }
+
+.item-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 30px; height: 100%; overflow-y: auto; }
+.item-edit-section { display: flex; flex-direction: column; gap: 15px; }
+.qty-control { display: flex; gap: 15px; justify-content: center; align-items: center; margin: 10px 0; background: #f8f9fa; padding: 10px; border-radius: 10px; }
+.qty-btn { width: 50px; height: 50px; border-radius: 8px; background: var(--dark); color: white; font-size: 1.5rem; font-weight: bold; }
+.qty-display { font-size: 2rem; font-weight: bold; min-width: 60px; text-align: center; }
+.discount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.disc-btn { padding: 12px; font-weight: bold; border: 1px solid #ccc; border-radius: 6px; background: white; font-size: 0.9rem; }
+.disc-btn.active { background: var(--danger); color: white; border-color: var(--danger); }
+.custom-discount-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: #fff0f0; padding: 15px; border-radius: 8px; border: 1px solid #ffcccc; }
+.custom-input-wrapper label { display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: var(--danger); }
+.custom-input-wrapper input { width: 100%; padding: 10px; font-size: 1.2rem; border: 2px solid #ddd; border-radius: 6px; text-align: center; }
+.delete-btn-large { background: var(--danger); color: white; padding: 15px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; margin-top: auto; }

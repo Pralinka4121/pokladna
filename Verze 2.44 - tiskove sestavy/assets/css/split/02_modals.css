@@ -1,0 +1,80 @@
+/* --- MODÁLNÍ OKNA --- */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100; justify-content: center; align-items: center; }
+
+/* Zajistí, že editor produktu je vidět i když je otevřené Nastavení (další modal). */
+#modal-product-editor{ z-index: 350; }
+
+#modal-customer-select { z-index: 200; }
+#modal-customer-add { z-index: 200; }
+#modal-import-preview { z-index: 300; }
+#modal-customer-history { z-index: 300; }
+#modal-employee-add { z-index: 350; }
+#modal-attendance-report { z-index: 350; }
+/*
+  Export docházky (externí aplikace)
+  Pozn.: Toto okno se otevírá i z "Nastavení" (modal-settings).
+  Pokud má stejné z-index jako modal-settings, může zůstat "schované" pod ním
+  a uživatel ho uvidí až po zavření Nastavení (tlačítko Zrušit).
+  Proto mu dáme vyšší z-index.
+*/
+#modal-attendance-export { z-index: 450; }
+#modal-attendance-terminal { z-index: 400; }
+#modal-active-employees { z-index: 450; }
+#modal-attendance-edit { z-index: 450; }
+#modal-input { z-index: 400; }
+#modal-alert { z-index: 500; } 
+#modal-confirm { z-index: 500; }
+#modal-print { z-index: 600; }
+#modal-password-dialog { z-index: 600; }
+
+/* Výběr produktu do prázdné pozice (edit režim na hlavní obrazovce) */
+#modal-slot-picker{ z-index: 450; }
+
+.slot-picker-list{ display:grid; gap:10px; }
+.slot-picker-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:14px 16px;
+    border-radius:16px;
+    border:1px solid rgba(0,0,0,0.10);
+    background:#ffffff;
+    box-shadow:0 4px 14px rgba(0,0,0,0.06);
+    font-size:1.05rem;
+}
+.slot-picker-item:active{ transform:scale(0.99); }
+.slot-picker-item .slot-left{ min-width:0; }
+.slot-picker-item .slot-name{ font-weight:900; }
+.slot-picker-item .slot-meta{ font-size:0.92rem; opacity:0.75; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.slot-picker-item .slot-right{ text-align:right; font-weight:900; white-space:nowrap; }
+.slot-picker-badge{ display:inline-block; margin-left:8px; font-size:0.78rem; font-weight:800; padding:3px 8px; border-radius:999px; background:#e0f2fe; color:#0369a1; }
+
+.modal-content { background: white; width: 80%; max-width: 900px; max-height: 90%; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.modal-content.full-screen { width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0; }
+.modal-header { padding: 20px; background: var(--dark); color: white; font-size: 1.5rem; display: flex; justify-content: space-between; flex-shrink: 0; }
+.modal-header.storno-mode { background: var(--danger); }
+.modal-body { padding: 0; display: flex; flex: 1; overflow: hidden; position: relative; }
+.modal-footer { padding: 20px; background: #f1f1f1; text-align: right; }
+
+/*
+  ZAMĚSTNANCI (modal):
+  Na menších obrazovkách se spodní pole (mzda/příplatky) nevešla do výšky okna.
+  Povolíme v těle tohoto modalu svislé rolování.
+*/
+#modal-employee-add .modal-body {
+    overflow-y: auto;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+
+#modal-employee-add .modal-content {
+    max-height: 90vh;
+}
+.close-x{cursor:pointer; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; background:#f3f4f6; color:#111; font-weight:900; font-size:20px; line-height:1; box-shadow:0 1px 2px rgba(0,0,0,.08); user-select:none;}
+.close-x:hover{background:#e5e7eb;}
+.close-x:active{transform:scale(.98);}
+
+#modal-password-dialog .modal-content { width: 450px !important; max-width: 95% !important; height: auto !important; min-height: 300px; }
+#password-display-val { font-size: 3rem; padding: 10px; width: 100%; text-align: center; border: 2px solid var(--primary); border-radius: 8px; margin: 20px 0; font-weight: bold; color: var(--dark); height: 80px; font-family: caption; letter-spacing: 5px; }

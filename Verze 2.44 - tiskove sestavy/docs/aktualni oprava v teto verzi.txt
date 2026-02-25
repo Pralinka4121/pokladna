@@ -1,0 +1,56 @@
+Hotovo ✅ Udělal jsem jen licencování podle domluvy:
+	•	DEMO 14 dní od prvního spuštění (plně funkční)
+	•	Měsíční licence: po vypršení měsíce ještě funguje do 7. dne dalšího měsíce (včetně) → blokace prodeje až od 8. dne
+	•	Blokace markování + dokončení prodeje: pokud je měsíční/trial expirované, nejde přidat položka do košíku ani zaplatit a zobrazí se grafická hláška
+	•	Tvoje testování na 2 PC: přidal jsem tajný klíč DEV-4121, který aktivuje trvalou testovací licenci (funguje na obou počítačích)
+
+Níže posílám ZIP jen s opravenými soubory.
+
+Stáhnout ZIP s opravami
+
+⸻
+
+Co se změnilo (stručně)
+
+Upravené soubory:
+	•	Elektron_1_08/main.js – logika trial/měsíční/trvalé licence + ukládání do userData/pos_license.json
+	•	Elektron_1_08/preload.js – přidané IPC metody pro licenci
+	•	Elektron_1_08/pos.js – nový stav licence v UI + hláška při blokaci
+	•	Elektron_1_08/cart.js – blokace markování (přidání do košíku)
+
+⸻
+
+Jak to otestuješ
+	1.	Spusť Electron (npm start)
+	2.	Jdi do Nastavení → Licence / Manager
+	3.	Zadej do pole klíč: DEV-4121 a klikni AKTIVOVAT
+	4.	Nahoře se ti ukáže stav Trvalá licence (TEST) a pokladna bude bez blokací.
+
+Test blokace měsíční licence:
+To je aktivní až když budeš mít měsíční licenci s paidUntil v minulosti a proběhne grace do 7. dne. (Až budeš chtít, připravím ti generátor klíčů / jednoduchý web – teď je to připravené v kódu.)
+
+⸻
+
+Kde se to ukládá
+
+Licence + první spuštění se ukládá do:
+	•	userData/pos_license.json (Electron systémová složka aplikace)
+
+Díky tomu to přežije restart aplikace i update EXE (dokud se nemění appId).
+
+⸻
+
+Poznámka k „online aktivaci“
+
+Teď je aktivace připravená jako:
+	•	tajný test klíč DEV-4121 (pro tebe)
+	•	offline token (POS1...) – připraveno do budoucna
+
+Online server (web aktivace) zatím nemáš, takže online aktivaci jsem záměrně nespouštěl, aby to nebylo rozbité/nefunkční.
+Až řekneš, doplním k tomu jednoduchý licenční server (Node/Express) a generátor klíčů, aby měsíční licence jely automaticky (bez posílání nových kódů každý měsíc).
+
+⸻
+
+Kdybys chtěl, pošli mi pak 1–2 věty jak chceš přesně vydávat klíče zákazníkům:
+	•	bude to jen kopírovat/vložit kód, nebo
+	•	chceš i tlačítko „Ověřit online“ a automatické prodlužování měsíční licence.

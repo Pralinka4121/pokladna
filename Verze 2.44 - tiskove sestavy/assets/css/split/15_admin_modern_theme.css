@@ -1,0 +1,382 @@
+/* ----------------------------------------------------------
+   Admin (Nastavení) – moderní UI skin
+   Pouze vizuální úpravy (logika beze změn)
+   Scope: #modal-settings
+----------------------------------------------------------- */
+
+#modal-settings{
+  --adm-bg:#f4f6f8;
+  --adm-card:#ffffff;
+  --adm-text:#0f172a;
+  --adm-muted:#64748b;
+  --adm-border:#e5e7eb;
+  --adm-primary:#2563eb;
+  --adm-primary-hover:#1d4ed8;
+  --adm-success:#16a34a;
+  --adm-success-hover:#15803d;
+  --adm-danger:#dc2626;
+  --adm-danger-hover:#b91c1c;
+  --adm-radius:14px;
+  --adm-shadow:0 14px 40px rgba(15,23,42,0.10);
+  --adm-shadow-sm:0 6px 18px rgba(15,23,42,0.08);
+  --adm-sidebar-bg:#0f172a;
+  --adm-sidebar-bg2:#0b1220;
+  --adm-sidebar-text:#e2e8f0;
+  --adm-sidebar-muted:#94a3b8;
+  --adm-sidebar-border:rgba(255,255,255,0.08);
+}
+
+/* Fullscreen settings modal */
+#modal-settings .modal-content.full-screen{
+  background:var(--adm-bg) !important;
+}
+
+/* Header (světlý, moderní) */
+#modal-settings .modal-header{
+  background:var(--adm-card) !important;
+  color:var(--adm-text) !important;
+  border-bottom:1px solid var(--adm-border) !important;
+  box-shadow:0 1px 0 rgba(15,23,42,0.05);
+}
+
+#modal-settings .modal-title{
+  font-weight:900;
+  letter-spacing:0.2px;
+}
+
+#modal-settings .close-x{
+  background:rgba(15,23,42,0.06) !important;
+  color:var(--adm-text) !important;
+  border:1px solid var(--adm-border) !important;
+  border-radius:999px;
+}
+#modal-settings .close-x:hover{
+  background:rgba(37,99,235,0.12) !important;
+}
+
+/* Layout */
+#modal-settings .settings-body{
+  background:var(--adm-bg) !important;
+}
+
+#modal-settings .settings-layout{
+  background:var(--adm-bg) !important;
+  gap:0;
+}
+
+/* Sidebar (tmavý – Gemini style) */
+#modal-settings .settings-sidebar{
+  background:linear-gradient(180deg, var(--adm-sidebar-bg2) 0%, var(--adm-sidebar-bg) 60%, var(--adm-sidebar-bg2) 100%) !important;
+  color:var(--adm-sidebar-text) !important;
+  border-right:1px solid var(--adm-sidebar-border) !important;
+  padding:18px 14px !important;
+  width:260px;
+}
+
+/* Sekce v menu */
+#modal-settings .settings-menu-section-title{
+  color:var(--adm-sidebar-muted) !important;
+  font-weight:900;
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  margin:18px 10px 8px;
+}
+
+/* Větší rozestupy v menu (dotykové ovládání) */
+#modal-settings .settings-menu-section{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:16px;
+}
+
+/* Položky menu */
+#modal-settings .settings-menu-item{
+  background:transparent !important;
+  border:1px solid transparent !important;
+  color:rgba(226,232,240,0.82) !important;
+  padding:15px 14px !important;
+  border-radius:12px;
+  font-weight:800;
+  font-size:16px;
+  line-height:1.15;
+  min-height:52px;
+  margin:0 4px;
+  transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#modal-settings .settings-menu-item:hover{
+  background:rgba(255,255,255,0.06) !important;
+  color:#ffffff !important;
+}
+
+#modal-settings .settings-menu-item.active{
+  background:rgba(255,255,255,0.10) !important;
+  color:#ffffff !important;
+  border-color:rgba(255,255,255,0.12) !important;
+  box-shadow:inset 3px 0 0 var(--adm-primary);
+}
+
+/* Content */
+#modal-settings .settings-content-area{
+  background:var(--adm-bg) !important;
+  padding:18px 18px !important;
+}
+
+#modal-settings .settings-scroll-container{
+  padding:10px 8px 18px !important;
+}
+
+/* Top akce (Zrušit / Uložit) – vždy nahoře */
+#modal-settings .settings-top-actions{
+  flex-shrink:0;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  padding:14px 18px 0 18px;
+}
+
+#modal-settings .settings-top-actions .btn-action{
+  padding:16px 24px;
+  font-size:17px;
+  min-height:52px;
+  min-width:130px;
+  border-radius:12px;
+  font-weight:900;
+}
+
+#modal-settings #settingsCancelBtn{
+  background:#ffffff !important;
+  color:var(--adm-text) !important;
+  border:1px solid var(--adm-border) !important;
+  border-radius:12px !important;
+  font-weight:900 !important;
+}
+
+#modal-settings #settingsCancelBtn:hover{
+  background:rgba(15,23,42,0.04) !important;
+}
+
+#modal-settings #settingsSaveBtn{
+  background:var(--adm-success) !important;
+  color:#fff !important;
+  border:1px solid rgba(0,0,0,0) !important;
+  border-radius:12px !important;
+  font-weight:900 !important;
+}
+
+#modal-settings #settingsSaveBtn:hover{
+  background:var(--adm-success-hover) !important;
+}
+
+/* Tab container background (override older split files) */
+#modal-settings .settings-tab-content{
+  background:transparent !important;
+  padding:0 0 20px !important;
+  min-height:auto !important;
+}
+
+/* Typography */
+#modal-settings .settings-page-title,
+#modal-settings .settings-tab-content h2{
+  color:var(--adm-text) !important;
+  font-weight:900;
+  letter-spacing:0.2px;
+}
+
+#modal-settings .settings-page-subtitle{
+  color:var(--adm-muted) !important;
+}
+
+#modal-settings .settings-tab-content h3{
+  color:var(--adm-text) !important;
+}
+
+/* Cards */
+#modal-settings .settings-card{
+  background:var(--adm-card) !important;
+  border:1px solid var(--adm-border) !important;
+  border-radius:var(--adm-radius) !important;
+  box-shadow:var(--adm-shadow-sm);
+}
+
+#modal-settings .settings-card:hover{
+  box-shadow:var(--adm-shadow);
+}
+
+/* Form controls (v rámci Nastavení) */
+#modal-settings .settings-field label,
+#modal-settings .settings-form-row label,
+#modal-settings .form-group label,
+#modal-settings .field label{
+  color:var(--adm-muted) !important;
+  font-weight:800;
+  font-size:12.5px;
+  letter-spacing:0.02em;
+}
+
+/* ----------------------------------------------------------
+   Nastavení slev – sjednocení stylu
+----------------------------------------------------------- */
+
+/* Popisná část (odstavec + seznam) */
+#modal-settings #tab-discounts .settings-card h3 + div{
+  background:rgba(37,99,235,0.06) !important;
+  border:1px solid rgba(37,99,235,0.18) !important;
+  border-radius:12px !important;
+  padding:14px 16px !important;
+  color:var(--adm-muted) !important;
+  margin-bottom:14px !important;
+}
+
+#modal-settings #tab-discounts ul{
+  margin:10px 0 0 18px;
+  padding:0;
+}
+
+#modal-settings #tab-discounts li{
+  margin:6px 0;
+  line-height:1.35;
+  color:var(--adm-text);
+}
+
+#modal-settings #tab-discounts code{
+  background:#f1f5f9;
+  border:1px solid var(--adm-border);
+  border-radius:8px;
+  padding:2px 7px;
+  font-weight:900;
+  font-size:0.95em;
+}
+
+/* Pole pro slevy – větší a přehlednější */
+#modal-settings #tab-discounts .settings-grid-2 .field input{
+  font-size:18px;
+  padding:14px 12px !important;
+  height:52px;
+}
+
+#modal-settings input[type="text"],
+#modal-settings input[type="number"],
+#modal-settings input[type="email"],
+#modal-settings input[type="tel"],
+#modal-settings input[type="date"],
+#modal-settings input[type="time"],
+#modal-settings select,
+#modal-settings textarea,
+#modal-settings .settings-input,
+#modal-settings .settings-select,
+#modal-settings .settings-textarea{
+  background:#fff !important;
+  color:var(--adm-text) !important;
+  border:1px solid var(--adm-border) !important;
+  border-radius:12px !important;
+  padding:11px 12px !important;
+  font-size:15px;
+  outline:none;
+  transition:border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#modal-settings input:focus,
+#modal-settings select:focus,
+#modal-settings textarea:focus,
+#modal-settings .settings-input:focus,
+#modal-settings .settings-select:focus,
+#modal-settings .settings-textarea:focus{
+  border-color:rgba(37,99,235,0.65) !important;
+  box-shadow:0 0 0 4px rgba(37,99,235,0.14) !important;
+}
+
+#modal-settings input::placeholder,
+#modal-settings textarea::placeholder{
+  color:#94a3b8;
+}
+
+/* Tables / lists */
+#modal-settings .table-wrap,
+#modal-settings .table-card,
+#modal-settings .settings-table-container{
+  background:var(--adm-card) !important;
+  border:1px solid var(--adm-border) !important;
+  border-radius:var(--adm-radius) !important;
+  box-shadow:var(--adm-shadow-sm);
+}
+
+#modal-settings table{
+  width:100%;
+}
+
+#modal-settings table thead th{
+  background:rgba(15,23,42,0.03) !important;
+  color:var(--adm-muted) !important;
+  font-weight:900;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--adm-border) !important;
+}
+
+#modal-settings table tbody td{
+  border-bottom:1px solid rgba(229,231,235,0.7) !important;
+}
+
+#modal-settings table tbody tr:hover{
+  background:rgba(37,99,235,0.04) !important;
+}
+
+/* Footer (Zrušit / Uložit) */
+#modal-settings .settings-footer{
+  background:var(--adm-card) !important;
+  border-top:1px solid var(--adm-border) !important;
+  box-shadow:0 -1px 0 rgba(15,23,42,0.05);
+}
+
+#modal-settings #settingsCancelBtn{
+  background:#fff !important;
+  color:var(--adm-text) !important;
+  border:1px solid var(--adm-border) !important;
+  border-radius:12px !important;
+  font-weight:800 !important;
+}
+
+#modal-settings #settingsCancelBtn:hover{
+  background:rgba(15,23,42,0.04) !important;
+}
+
+#modal-settings #settingsSaveBtn{
+  background:var(--adm-success) !important;
+  color:#fff !important;
+  border:1px solid rgba(0,0,0,0) !important;
+  border-radius:12px !important;
+  font-weight:900 !important;
+}
+
+#modal-settings #settingsSaveBtn:hover{
+  background:var(--adm-success-hover) !important;
+}
+
+/* Small utility buttons inside admin (touch friendly) */
+#modal-settings button,
+#modal-settings .btn,
+#modal-settings .btn-secondary,
+#modal-settings .btn-success,
+#modal-settings .btn-danger,
+#modal-settings .btn-warning,
+#modal-settings .btn-primary{
+  border-radius:12px;
+}
+
+/* Make icon buttons nicer */
+#modal-settings .btn-icon,
+#modal-settings .action-icon{
+  border-radius:12px !important;
+}
+
+/* Scrollbar (subtle) */
+#modal-settings .settings-scroll-container::-webkit-scrollbar{ width:10px; }
+#modal-settings .settings-scroll-container::-webkit-scrollbar-thumb{
+  background:rgba(15,23,42,0.18);
+  border-radius:999px;
+}
+#modal-settings .settings-scroll-container::-webkit-scrollbar-track{ background:transparent; }

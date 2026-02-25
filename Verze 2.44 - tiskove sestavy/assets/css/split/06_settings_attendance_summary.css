@@ -1,0 +1,162 @@
+/* --- Celkový přehled docházky (měsíční tabulka) --- */
+.attendance-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+    table-layout: fixed;
+    font-size: 9px;
+}
+
+.attendance-summary-table th,
+.attendance-summary-table td {
+    border: 1px solid #444;
+    padding: 2px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.attendance-summary-table .sum-sticky-col {
+    text-align: left;
+    font-weight: 700;
+    width: 200px;
+    background: #f2f2f2;
+}
+
+.attendance-summary-table .sum-day-h {
+    background: #2f6fa3;
+    color: white;
+    font-weight: 700;
+}
+.attendance-summary-table .sum-day-h.sum-weekend{background:#dff5df !important; color:#000 !important;}
+
+.attendance-summary-table .sum-total-col {
+    width: 80px;
+    background: #e0e0e0;
+    font-weight: 800;
+}
+
+.attendance-summary-table .sum-weekend {
+    background: #eaf2ff;
+}
+
+.attendance-summary-table .sum-holiday{background:#ffe7ef !important; color:#000 !important;}
+
+.attendance-summary-table .sum-cell.sum-weekend{background:#dff5df !important; color:#000 !important;}
+
+.attendance-summary-table .sum-cell.sum-holiday{background:#fff0f5 !important; color:#000 !important;}
+
+
+/* === Docházka: modernější ovládací lišta výkazu (bez změny zbytku aplikace) === */
+.att-report-controls{
+    padding: 14px 16px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.att-report-controls label{ font-weight: 700; display:flex; align-items:center; gap:8px; color:#111; }
+.att-control{
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background:#fff;
+    font-size: 1rem;
+}
+.att-print-options{
+    display:flex;
+    gap: 12px;
+    align-items:center;
+    background:#f9fafb;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+}
+.att-print-options label{ font-weight: 600; color:#333; }
+.att-report-preview{
+    flex:1;
+    overflow-y:auto;
+    padding: 18px;
+    background: #f3f4f6;
+}
+#report-tables-container{
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+@media print {
+    *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-page, .summary-page{ background:#ffffff !important; }
+
+    html, body { background: #ffffff !important; }
+
+    @page { size: A4; margin: 10mm; }
+    body * { visibility: hidden; } /* Skryj vše */
+    
+    /* Zobraz jen oblast tisku docházky NEBO dashboardu */
+    #attendance-print-area, #attendance-print-area *,
+    #dashboard-print-area, #dashboard-print-area * {
+        visibility: visible;
+    }
+
+    #attendance-print-area { 
+        background: #ffffff !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
+        color: black;
+        /* DŮLEŽITÉ: Vynutit tisk barev pozadí (pro víkendy) */
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Dashboard tisk (A4) */
+    #dashboard-print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+        color: #000 !important;
+    }
+    .dash-print-page { background:#fff !important; color:#000 !important; }
+    .dash-print-header { margin-bottom: 8px; }
+    .dash-print-table th, .dash-print-table td { padding: 6px !important; font-size: 11px !important; }
+    .dash-vat-table th, .dash-vat-table td { padding: 6px !important; font-size: 11px !important; }
+
+
+    /* Nastavení stránky */
+    .report-page {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        page-break-after: always; /* KAŽDÝ ZAMĚSTNANEC NA NOVOU STRÁNKU */
+        break-after: page;
+        min-height: 98vh;
+    }
+
+    /* Skrytí ovládacích prvků */
+    .no-print, .close-x, .modal-header {
+        display: none !important;
+    }
+
+    /* Skrytí editačních tlačítek na papíře */
+    .edit-controls-print {
+        display: none !important;
+    }
+    
+    /* Zobrazení prostého textu místo tlačítek */
+    .print-show {
+        display: inline !important;
+    }
+}

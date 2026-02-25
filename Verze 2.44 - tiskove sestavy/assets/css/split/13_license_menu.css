@@ -1,0 +1,74 @@
+/* --- Settings: modern layout for license menu --- */
+.lock-badge{ margin-right: 6px; opacity: 0.8; }
+
+.settings-card{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.settings-grid-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field label{ display:block; font-size: 13px; opacity: 0.9; margin: 0 0 6px 2px; }
+.inline-row{ display:flex; align-items:center; gap: 10px; }
+.inline-row-tight{ gap: 14px; margin-top: 6px; }
+.mini-check{ font-size: 12px; opacity: 0.9; display:flex; align-items:center; gap: 8px; }
+
+@media (max-width: 900px){
+  .settings-grid-2{ grid-template-columns: 1fr; }
+}
+/* Pevná mřížka, která se neroztahuje */
+.product-grid { 
+    align-content: start !important; 
+    display: grid !important;
+}
+
+/* Styl pro editační rastr */
+.product-card.drop-zone { 
+    background: rgba(0,0,0,0.02) !important; 
+    border: 1px dashed #ddd !important; 
+    display: flex !important; 
+    align-items: center; 
+    justify-content: center;
+    /* Dotykové panely: drop zóna musí také ignorovat default touch chování */
+    touch-action: none;
+}
+
+.product-card.drag-over { 
+    border: 3px solid var(--primary) !important; 
+    background: rgba(0, 120, 212, 0.1) !important; 
+}
+
+/* Zamezení blbnutí přetažení na texty */
+.product-card * { pointer-events: none; }
+.product-card { pointer-events: auto; }
+
+/* POS: malé červené tlačítko "Odstranit" (jen v edit módu) */
+.product-card .pos-remove-btn{
+    pointer-events: auto; /* musí přebít .product-card * { pointer-events:none } */
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 0;
+    background: rgba(239, 68, 68, 0.95);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.product-card .pos-remove-btn:active{
+    transform: scale(0.96);
+    filter: brightness(0.95);
+}

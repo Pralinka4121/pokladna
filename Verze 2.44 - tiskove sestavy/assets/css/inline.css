@@ -1,0 +1,131 @@
+/* Extracted from index.html <style> to keep layout stable */
+/* --- STYLY PRO RESIZER (POSUVNÍK) --- */
+        body {
+            user-select: none; 
+            overflow: hidden; 
+        }
+
+        .sidebar {
+            min-width: 320px; 
+            width: 380px; 
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            height: 100vh;
+            flex-shrink: 0; 
+        }
+
+        /* TAŽNÁ LIŠTA */
+        #resizer {
+            width: 8px; 
+            background-color: #e0e0e0;
+            cursor: col-resize; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.2s;
+            border-left: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+            /* Dotyk: nechceme aby browser řešil posun stránky místo resize */
+            touch-action: none;
+        }
+
+        #resizer:hover, #resizer.active {
+            background-color: #0078d4; 
+        }
+
+        #resizer::after {
+            content: "⋮"; 
+            color: #666;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #resizer:hover::after {
+            color: white;
+        }
+
+        .main-content {
+            flex: 1; 
+            min-width: 400px; 
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Tlačítka a panely --- */
+        .action-panel {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px; 
+            background: #f4f6f9;
+            border-top: 1px solid #ddd;
+        }
+
+        .btn-grid-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 6px;
+            width: 100%;
+        }
+
+        .btn-grid-row-2-split {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; 
+            gap: 6px;
+            width: 100%;
+        }
+
+        .action-panel button {
+            width: 100% !important;
+            margin: 0 !important;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Segoe UI', sans-serif;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            color: white;
+            font-size: 0.85rem;
+            height: 55px; 
+            padding: 2px 5px;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        /* Spodní velká tlačítka (ODLOŽENÉ / ZAPLATIT) – zvětšit výšku o 100% */
+        .btn-grid-row-2-split button {
+            height: 110px;
+        }
+
+        .action-panel button:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+        
+        .btn-settings { background-color: #7f8c8d; }
+        .btn-attendance { background-color: #2c3e50; }
+        .btn-closing { background-color: #1a1a1a; }
+        .btn-storno { background-color: #e74c3c; }
+        .btn-customer { background-color: #95a5a6; }
+        .btn-clear { background-color: #c0392b; }
+        .btn-deferred { background-color: #e67e22; }
+        .btn-pay { background-color: #1a8a1a; font-size: 1.2rem !important; }
+
+        .total-display {
+            background: transparent;
+            text-align: right;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2c3e50;
+            padding: 10px 0;
+            margin-bottom: 5px;
+        }

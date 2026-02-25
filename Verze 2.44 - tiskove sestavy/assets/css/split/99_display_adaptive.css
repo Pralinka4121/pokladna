@@ -1,0 +1,441 @@
+/* ==========================================================
+   Automatické přizpůsobení UI podle rozlišení / poměru stran
+
+   Cíl:
+   - 22" (typicky 1920×1080): výchozí velikosti
+   - 15" 4:3 (typicky 1024×768): kompaktní režim + extra úpravy pro 4:3
+   - 16" 16:9 (typicky 1366×768): kompaktní režim
+
+   Aktivace probíhá přes JS (assets/js/app.js), který přidá na <body>:
+   - .screen-compact  (menší monitory)
+   - .aspect-4x3      (poměr stran blízko 4:3)
+
+   Pozn.: CSS je schválně jen „override“ – minimum zásahů do původních stylů.
+   ========================================================== */
+
+/* ---------- Kompaktní režim (menší výška / menší šířka) ---------- */
+body.screen-compact .main-content{ padding: 10px; }
+body.screen-compact .top-bar{ margin-bottom: 10px; gap: 8px; }
+
+body.screen-compact .categories{ min-height: 44px; gap: 8px; }
+body.screen-compact .cat-btn{ height: 40px; padding: 0 16px; font-size: 0.9rem; }
+
+body.screen-compact .edit-controls{ gap: 8px; }
+body.screen-compact .edit-btn{ height: 40px; padding: 0 12px; font-size: 0.82rem; }
+
+body.screen-compact .page-btn{ height: 40px; min-width: 44px; padding: 0 12px; font-size: 1.0rem; }
+body.screen-compact .page-indicator{ height: 40px; }
+
+/* Produktová mřížka */
+body.screen-compact .product-grid{ gap: 10px; padding: 3px; }
+body.screen-compact .product-card{ padding: 4px; border-radius: 7px; }
+
+/* Text na produktových tlačítkách – menší font = víc místa pro obrázek */
+body.screen-compact .prod-content{ line-height: 1.15; padding-bottom: 3px; }
+body.screen-compact .prod-name{ font-size: 0.95rem; margin-bottom: 1px; }
+body.screen-compact .prod-price{ font-size: 1.05rem; }
+
+/* Mezera pod obrázkem na tlačítku */
+body.screen-compact .prod-img-container{ margin: -5px -5px 3px -5px; }
+
+/* Levý panel (košík + akce) */
+body.screen-compact .action-panel{ padding: 8px; gap: 6px; }
+body.screen-compact #active-cust-credit-display{ font-size: 0.85rem; margin-bottom: 4px; }
+body.screen-compact .total-display{ font-size: 2.1rem; padding: 6px 0; margin-bottom: 4px; }
+
+body.screen-compact .action-panel button{ height: 48px; font-size: 0.75rem; }
+body.screen-compact .btn-grid-row-2-split button{ height: 96px; }
+body.screen-compact .btn-pay{ font-size: 1.05rem !important; }
+
+/* PIN / vstupní modály – menší obrazovky */
+body.screen-compact #password-display-val{ font-size: 2.4rem; height: 70px; margin: 14px 0; }
+body.screen-compact #input-display-val{ font-size: 2.6rem; margin: 14px 0; }
+
+/* Nastavení (admin) */
+body.screen-compact #modal-settings .modal-header{ padding: 14px; font-size: 1.25rem; }
+body.screen-compact #modal-settings .settings-sidebar{ width: 220px; }
+body.screen-compact #modal-settings .settings-menu-section-title{ margin: 8px 8px 6px 8px; font-size: 11px; }
+body.screen-compact #modal-settings .settings-menu-item{ padding: 12px 14px; font-size: 0.95rem; }
+
+/* Pozor: padding je inline v HTML → potřebujeme !important */
+body.screen-compact #modal-settings .settings-scroll-container{ padding: 12px !important; }
+
+body.screen-compact #modal-settings .btn-action{ padding: 9px 18px; font-size: 1.0rem; }
+body.screen-compact #modal-settings table th,
+body.screen-compact #modal-settings table td{ padding: 9px; }
+
+/* ---------- Extra kompaktní pro 4:3 (15" 1024×768) ---------- */
+body.screen-compact.aspect-4x3 .product-grid{ gap: 8px; }
+body.screen-compact.aspect-4x3 .prod-name{ font-size: 0.90rem; }
+body.screen-compact.aspect-4x3 .prod-price{ font-size: 0.98rem; }
+body.screen-compact.aspect-4x3 .prod-content{ line-height: 1.12; }
+
+body.screen-compact.aspect-4x3 .action-panel button{ height: 46px; }
+body.screen-compact.aspect-4x3 .btn-grid-row-2-split button{ height: 90px; }
+body.screen-compact.aspect-4x3 .total-display{ font-size: 2.0rem; }
+
+body.screen-compact.aspect-4x3 #modal-settings .settings-sidebar{ width: 200px; }
+
+
+/* ==========================================================
+   ADMIN (Nastavení) – pojistka pro modern theme
+   - některé styly v 15_admin_modern_theme.css používají !important
+     → tady dáváme kompaktní override taky s !important
+   - používáme celé pixely, aby text na 1024×768 působil ostřeji
+   ========================================================== */
+
+body.screen-compact #modal-settings .modal-header{
+  padding: 14px !important;
+  font-size: 20px !important;
+}
+
+body.screen-compact #modal-settings .settings-sidebar{
+  width: 220px !important;
+  padding: 14px 10px !important;
+}
+
+body.screen-compact #modal-settings .settings-menu-section{
+  gap: 6px !important;
+  margin-bottom: 12px !important;
+}
+
+body.screen-compact #modal-settings .settings-menu-section-title{
+  margin: 12px 8px 6px 8px !important;
+  font-size: 10px !important;
+}
+
+body.screen-compact #modal-settings .settings-menu-item{
+  padding: 11px 12px !important;
+  font-size: 15px !important;
+  min-height: 46px !important;
+  margin: 0 2px !important;
+}
+
+body.screen-compact #modal-settings .settings-content-area{
+  padding: 14px 14px !important;
+}
+
+body.screen-compact #modal-settings .settings-top-actions{
+  padding: 10px 12px 0 12px !important;
+  gap: 8px !important;
+}
+
+/* Inline padding je v HTML → ponecháme !important */
+body.screen-compact #modal-settings .settings-scroll-container{
+  padding: 12px !important;
+}
+
+body.screen-compact #modal-settings input[type="text"],
+body.screen-compact #modal-settings input[type="number"],
+body.screen-compact #modal-settings input[type="email"],
+body.screen-compact #modal-settings input[type="tel"],
+body.screen-compact #modal-settings input[type="date"],
+body.screen-compact #modal-settings input[type="time"],
+body.screen-compact #modal-settings select,
+body.screen-compact #modal-settings textarea,
+body.screen-compact #modal-settings .settings-input,
+body.screen-compact #modal-settings .settings-select,
+body.screen-compact #modal-settings .settings-textarea{
+  font-size: 14px !important;
+  padding: 9px 10px !important;
+  border-radius: 10px !important;
+}
+
+body.screen-compact #modal-settings .btn-action{
+  padding: 9px 16px !important;
+  font-size: 15px !important;
+}
+
+body.screen-compact #modal-settings table th,
+body.screen-compact #modal-settings table td{
+  padding: 8px !important;
+  font-size: 13px;
+}
+
+/* ÚČTENKY – preview trochu kompaktnější */
+body.screen-compact #modal-settings .receipts-preview-area-wrap{
+  padding: 10px !important;
+}
+body.screen-compact #modal-settings #settings-receipt-preview-area{
+  padding: 10px !important;
+  font-size: 12px;
+  line-height: 1.25;
+}
+body.screen-compact #modal-settings #settings-receipt-preview-area .r-total{
+  font-size: 1.05rem;
+}
+body.screen-compact #modal-settings #settings-receipt-preview-area .vat-table{
+  font-size: 0.72rem;
+}
+
+/* Toolbar v Nastavení (hledání / filtry) */
+body.screen-compact #modal-settings .settings-toolbar{
+  padding: 10px 12px !important;
+  gap: 10px !important;
+}
+body.screen-compact #modal-settings .settings-toolbar .field{
+  min-width: 180px;
+}
+
+/* ---------- Extra kompaktní pro 4:3 (15" 1024×768) ---------- */
+body.screen-compact.aspect-4x3 #modal-settings .settings-sidebar{
+  width: 200px !important;
+  padding: 12px 8px !important;
+}
+body.screen-compact.aspect-4x3 #modal-settings .settings-menu-item{
+  font-size: 14px !important;
+  min-height: 44px !important;
+  padding: 10px 10px !important;
+}
+body.screen-compact.aspect-4x3 #modal-settings .settings-content-area{
+  padding: 12px 12px !important;
+}
+
+/* Zaměstnanci – akční tlačítka nahoře mají tendenci přetékat → dovol zalomení */
+body.screen-compact #modal-settings #tab-employees .settings-employees-header{
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+body.screen-compact #modal-settings #tab-employees .settings-employees-actions{
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+body.screen-compact #modal-settings #tab-employees .settings-employees-actions button{
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  border-radius: 10px !important;
+}
+
+/* Zaměstnanci – tlačítka v tabulce */
+body.screen-compact #modal-settings #tab-employees table button{
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+}
+
+
+/* Na 1024×768 je viewport > 980px, ale obsah v Nastavení je užší (kvůli sidebaru).
+   Proto v kompaktním režimu skládáme Účtenky pod sebe vždy. */
+body.screen-compact #modal-settings .receipts-layout{
+  flex-direction: column;
+}
+body.screen-compact #modal-settings .receipts-list,
+body.screen-compact #modal-settings .receipts-preview{
+  min-width: 0;
+}
+
+
+/* ==========================================================
+   Nastavení – Kategorie (výpis) – kompaktní režim
+   ========================================================== */
+
+body.screen-compact #modal-settings #tab-categories .settings-categories-list{
+  gap: 8px;
+  padding: 4px 0;
+}
+
+body.screen-compact #modal-settings #tab-categories .cat-row-card{
+  padding: 10px 10px !important;
+  border-radius: 12px !important;
+  gap: 10px;
+}
+
+body.screen-compact #modal-settings #tab-categories .cat-row-title{
+  font-size: 0.95rem !important;
+}
+
+body.screen-compact #modal-settings #tab-categories .cat-row-meta{
+  font-size: 0.80rem !important;
+  margin-top: 2px !important;
+}
+
+body.screen-compact #modal-settings #tab-categories .cat-row-actions{
+  gap: 8px !important;
+}
+
+body.screen-compact #modal-settings #tab-categories .cat-row-actions .icon-btn{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+/* 4:3 – ještě o chlup menší */
+body.screen-compact.aspect-4x3 #modal-settings #tab-categories .cat-row-title{
+  font-size: 0.90rem !important;
+}
+body.screen-compact.aspect-4x3 #modal-settings #tab-categories .cat-row-meta{
+  font-size: 0.78rem !important;
+}
+
+
+/* ==========================================================
+   Hlavní panel – DOCHÁZKA (terminál) – kompaktní režim
+   Pozn.: původní moderní UI je v 14_login_pin_and_more.css a používá !important,
+          proto zde také používáme !important.
+   ========================================================== */
+
+body.screen-compact #modal-attendance-terminal .modal-header{
+  padding: 12px 14px !important;
+  font-size: 1.45rem !important;
+}
+
+body.screen-compact #modal-attendance-terminal .close-x{
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 24px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .modal-body{
+  padding: 14px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-container{
+  gap: 14px !important;
+  grid-template-columns: 340px 1fr !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-display{
+  height: 64px !important;
+  font-size: 2.1rem !important;
+  letter-spacing: 8px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-keypad{
+  gap: 10px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-key{
+  font-size: 1.8rem !important;
+  padding: 14px 10px !important;
+  border-radius: 14px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-actions{
+  gap: 12px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-btn{
+  font-size: 1.25rem !important;
+  height: 86px !important;
+  border-radius: 16px !important;
+}
+
+body.screen-compact #modal-attendance-terminal #att-message{
+  min-height: 52px !important;
+  font-size: 1.1rem !important;
+  padding: 10px 12px !important;
+  border-radius: 14px !important;
+}
+
+body.screen-compact #modal-attendance-terminal .att-btn-who{
+  height: 74px !important;
+  font-size: 1.25rem !important;
+  border-radius: 16px !important;
+}
+
+/* 4:3 – ještě kompaktnější */
+body.screen-compact.aspect-4x3 #modal-attendance-terminal .att-container{
+  grid-template-columns: 310px 1fr !important;
+}
+body.screen-compact.aspect-4x3 #modal-attendance-terminal .att-btn{
+  height: 80px !important;
+  font-size: 1.15rem !important;
+}
+body.screen-compact.aspect-4x3 #modal-attendance-terminal .att-display{
+  font-size: 2.0rem !important;
+  letter-spacing: 7px !important;
+}
+body.screen-compact.aspect-4x3 #modal-attendance-terminal .att-key{
+  font-size: 1.7rem !important;
+  padding: 13px 10px !important;
+}
+body.screen-compact.aspect-4x3 #modal-attendance-terminal .att-btn-who{
+  height: 70px !important;
+  font-size: 1.18rem !important;
+}
+
+
+/* ==========================================================
+   Nastavení – Zaměstnanci → Výkaz docházky (modal-attendance-report)
+   ========================================================== */
+
+@media screen {
+  body.screen-compact #modal-attendance-report .modal-header{
+    padding: 12px 14px !important;
+    font-size: 1.25rem !important;
+  }
+  body.screen-compact #modal-attendance-report .close-x{
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 18px !important;
+  }
+
+  body.screen-compact #modal-attendance-report .att-report-controls{
+    padding: 10px 10px !important;
+    gap: 10px !important;
+  }
+
+  body.screen-compact #modal-attendance-report .att-control{
+    padding: 8px 10px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
+  }
+
+  body.screen-compact #modal-attendance-report .att-print-options{
+    padding: 8px 10px !important;
+    gap: 10px !important;
+    border-radius: 12px !important;
+  }
+
+  body.screen-compact #modal-attendance-report .att-report-controls .func-btn{
+    padding: 8px 12px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
+  }
+
+  body.screen-compact #modal-attendance-report .att-report-preview{
+    padding: 10px !important;
+  }
+
+  /* Samotný náhled stránek výkazu – zmenšit typografii */
+  body.screen-compact #modal-attendance-report .report-header h2{
+    font-size: 1.25rem;
+    margin: 0 0 4px 0;
+  }
+  body.screen-compact #modal-attendance-report .report-header h3{
+    font-size: 1.05rem;
+    margin: 4px 0;
+  }
+  body.screen-compact #modal-attendance-report .report-header p{
+    font-size: 0.92rem;
+    margin: 4px 0;
+  }
+
+  body.screen-compact #modal-attendance-report .print-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  body.screen-compact #modal-attendance-report .print-table th,
+  body.screen-compact #modal-attendance-report .print-table td{
+    border: 1px solid #e5e7eb;
+    padding: 6px 6px;
+    vertical-align: top;
+  }
+
+  body.screen-compact #modal-attendance-report .report-footer{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  body.screen-compact #modal-attendance-report .report-footer .sign-box{
+    flex: 1;
+    border-top: 1px solid #111;
+    padding-top: 6px;
+    font-size: 0.88rem;
+    color: #111;
+  }
+}

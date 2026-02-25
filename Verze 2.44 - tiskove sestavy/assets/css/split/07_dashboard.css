@@ -1,0 +1,76 @@
+/* --- DASHBOARD (Nastavení) --- */
+.dash-card { background:#fff; border:1px solid #ddd; border-radius:12px; padding:16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.dash-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+.dash-field { display:flex; flex-direction:column; gap:6px; min-width:180px; }
+.dash-actions { margin-left:auto; display:flex; gap:10px; align-items:center; }
+.btn-action-like { padding:10px 14px; border-radius:10px; border:1px solid #ddd; background:#fff; font-weight:700; cursor:pointer; }
+.btn-action-like.primary { background: var(--primary); color:#fff; border:none; }
+.btn-action-like:hover { filter: brightness(0.98); }
+.dash-table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+.dash-table th, .dash-table td { border:1px solid #eee; padding:10px; text-align:left; }
+.dash-table th { background:#f3f3f3; }
+.dash-total-row td { background:#f7f7f7; }
+.dash-hint { font-size:0.9rem; color:#666; }
+.dash-vat { margin-top:10px; }
+
+/* --- DASHBOARD GRAFY --- */
+.dash-chart-wrap {
+    background: #fff;
+    border: 1px dashed #d9d9d9;
+    border-radius: 12px;
+    padding: 15px;
+    position: relative; 
+    height: 350px; /* Pevná výška kontejneru - graf se do ní přizpůsobí */
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.dash-chart-wrap.dash-chart-small {
+    height: 300px; /* Menší grafy o něco nižší */
+}
+
+/* Důležité: Canvas necháme, ať si velikost řídí sám přes JS, 
+   jen mu zajistíme, aby nepřetekl */
+.dash-chart-wrap canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.dash-chart-legend { 
+    font-size: 0.9rem; 
+    color: #666; 
+    margin-top: 6px; 
+    text-align: center; 
+}
+}
+
+.dash-chart-wrap.dash-chart-small {
+    height: 260px;      /* Menší grafy o něco nižší */
+}
+
+.dash-chart-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.dash-chart-legend { font-size:0.9rem; color:#666; margin-top:6px; text-align:center; }
+
+.dash-inline-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;}
+.dash-radio{display:flex;gap:6px;align-items:center;font-size:0.95rem;cursor:pointer;user-select:none;}
+.dash-radio input{transform:scale(1.05);}
+.dash-check{display:flex;gap:8px;align-items:center;font-size:0.95rem;cursor:pointer;user-select:none;}
+.dash-check input{transform:scale(1.05);}
+
+
+
+
+/* Dashboard charts – responsive + modern grid */
+.dash-charts-grid{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;}
+.dash-charts-grid .dash-card{flex:1;min-width:320px;}
+.dash-card-title{font-weight:800;margin:0 0 10px 0;color:#111;}
+.dash-card-compact{padding:14px;}
+.dash-chart-small{padding:10px;}
+@media (max-width: 900px){
+  .dash-charts-grid .dash-card{min-width:100%;}
+}

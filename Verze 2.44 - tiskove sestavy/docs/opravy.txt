@@ -1,0 +1,30 @@
+1.08
+
+zarovnání fotky od kraje ke kraji
+
+1.07
+
+lepsi kvalita fotek v tlacitku
+
+1_06
+
+větší obrázek na ikoně
+
+1_04
+
+oprava tisku účtenek
+
+1_03
+
+při výběru zákazníka se dotykem objevila chyba
+
+1_02
+
+nejdou vyplnit políčka
+doplnit v nastavení sekci ÚČTENKY 
+
+1_01
+
+zrušení PIN pro vyjetí z plochy do win
+oprava posouvání prstem - tlačítka a proužek
+špatné ukládání PLU a rozhozené ikonky na ploše

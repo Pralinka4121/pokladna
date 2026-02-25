@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokladna PRO v.2.43</title>
+    <link rel="stylesheet" href="assets/css/split/01_base.css">
+    <link rel="stylesheet" href="assets/css/split/02_modals.css">
+    <link rel="stylesheet" href="assets/css/split/03_attendance_terminal.css">
+    <link rel="stylesheet" href="assets/css/split/04_pay_grid.css">
+    <link rel="stylesheet" href="assets/css/split/05_settings.css">
+    <link rel="stylesheet" href="assets/css/split/06_settings_attendance_summary.css">
+    <link rel="stylesheet" href="assets/css/split/07_dashboard.css">
+    <link rel="stylesheet" href="assets/css/split/08_products_ui.css">
+    <link rel="stylesheet" href="assets/css/split/09_products_toolbar.css">
+    <link rel="stylesheet" href="assets/css/split/10_touch_close_button.css">
+    <link rel="stylesheet" href="assets/css/split/11_keypad.css">
+    <link rel="stylesheet" href="assets/css/split/12_categories.css">
+    <link rel="stylesheet" href="assets/css/split/13_license_menu.css">
+    <link rel="stylesheet" href="assets/css/split/14_login_pin_and_more.css">
+    <link rel="stylesheet" href="assets/css/split/15_admin_modern_theme.css">
+    <link rel="stylesheet" href="assets/css/fa-offline.css">
+<link rel="stylesheet" href="assets/css/inline.css">
+    <link rel="stylesheet" href="assets/css/sections/admin-products-edit.css">
+    <link rel="stylesheet" href="assets/css/sections/admin-dashboard-v4.css">
+    <link rel="stylesheet" href="assets/css/split/99_display_adaptive.css">
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar-panel">
+        <div class="cart-list" id="cart-list" style="flex:1; overflow-y:auto; padding:10px;"></div>
+
+        <div class="action-panel">
+            <div id="active-cust-credit-display"></div>
+            <div class="total-display" id="main-total">0 Kč</div>
+            
+            <div class="btn-grid-row-3">
+                <button class="btn-settings" onclick="openSettings()"><i class="fas fa-cog"></i> NASTAVENÍ</button>
+                <button class="btn-attendance" onclick="openAttendanceTerminal()"><i class="fas fa-clock"></i> DOCHÁZKA</button>
+                <button class="btn-closing" onclick="openClosing()"><i class="fas fa-file-invoice"></i> UZÁVĚRKA</button>
+            </div>
+            
+            <div class="btn-grid-row-3">
+                <button class="btn-storno" onclick="openStorno()"><i class="fas fa-ban"></i> STORNO</button>
+                <button class="btn-customer" id="btn-customer-select" onclick="openCustomerSelect()"><i class="fas fa-user"></i> ZÁKAZNÍK</button>
+                <button class="btn-clear" onclick="clearCart()"><i class="fas fa-times"></i> ZRUŠIT</button>
+            </div>
+            
+            <div class="btn-grid-row-2-split">
+                <button id="btn-parked-orders" class="btn-deferred" onclick="handleParkButton()"><i class="fas fa-hourglass-half"></i> ODLOŽENÉ</button>
+                <button class="btn-pay" onclick="openPaymentModal(false)">ZAPLATIT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resizer"></div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="categories" id="category-bar"></div>
+            <!-- Listování produktů (pokud je produktů více než mřížka) -->
+            <div class="page-controls" id="page-controls" style="display:none;"></div>
+            <div class="edit-controls">
+                <button id="add-spacer-btn" class="edit-btn spacer-btn" onclick="addSpacer()" style="display:none;">+ Mezera</button>
+                <button id="edit-layout-btn" class="edit-btn off" onclick="toggleEditMode()">🔒 Zamčeno</button>
+                <button id="btn-logout" class="edit-btn logout-btn" onclick="logoutToPin()" style="display:none;">⏻ ODHLÁSIT</button>
+            </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    
+    <div id="modal-customer-select" class="modal">
+        <div class="modal-content customer-select-modal">
+            <div class="modal-header">
+                <span>Výběr zákazníka</span>
+                <span class="close-x" onclick="closeModal('modal-customer-select')">×</span>
+            </div>
+            <div class="modal-body customer-select-body">
+                <div class="customer-select-left">
+                    <input type="text" id="cust-search" placeholder="Hledat: Jméno, Číslo, EAN..."
+                           oninput="renderCustomerList(this.value)" onkeydown="checkScannerInput(event)"
+                           class="cust-search-input">
+                    <button onclick="deselectCustomer()" class="cust-deselect-btn">Odhlásit zákazníka</button>
+                    <div id="customer-list-container" class="customer-list-container"></div>
+                </div>
+
+                <!-- Touch klávesnice pro hledání zákazníka (zobrazí se v dotykovém režimu) -->
+                <div class="customer-select-right" id="cust-search-pad" style="display:none;">
+                    <div id="cust-pad-numeric" class="cust-pad-grid cust-pad-grid-num">
+                        <button class="num-pad-btn" onclick="custSearchPadPress('1')">1</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('2')">2</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('3')">3</button>
+
+                        <button class="num-pad-btn" onclick="custSearchPadPress('4')">4</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('5')">5</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('6')">6</button>
+
+                        <button class="num-pad-btn" onclick="custSearchPadPress('7')">7</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('8')">8</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('9')">9</button>
+
+                        <button class="num-pad-btn secondary" onclick="custSearchPadShowAlpha()">ABC</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('0')">0</button>
+                        <button class="num-pad-btn secondary" onclick="custSearchPadBackspace()">⌫</button>
+                    </div>
+
+                    <div id="cust-pad-alpha" class="cust-pad-grid cust-pad-grid-alpha" style="display:none;">
+                        <button class="num-pad-btn" onclick="custSearchPadPress('A')">A</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('B')">B</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('C')">C</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('D')">D</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('E')">E</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('F')">F</button>
+
+                        <button class="num-pad-btn" onclick="custSearchPadPress('G')">G</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('H')">H</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('I')">I</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('J')">J</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('K')">K</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('L')">L</button>
+
+                        <button class="num-pad-btn" onclick="custSearchPadPress('M')">M</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('N')">N</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('O')">O</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('P')">P</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('Q')">Q</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('R')">R</button>
+
+                        <button class="num-pad-btn" onclick="custSearchPadPress('S')">S</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('T')">T</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('U')">U</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('V')">V</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('W')">W</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('X')">X</button>
+
+                        <button class="num-pad-btn secondary" onclick="custSearchPadShowNumeric()">123</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('Y')">Y</button>
+                        <button class="num-pad-btn" onclick="custSearchPadPress('Z')">Z</button>
+                        <button class="num-pad-btn secondary" style="grid-column: span 2;" onclick="custSearchPadPress(' ')">Mezera</button>
+                        <button class="num-pad-btn secondary" onclick="custSearchPadBackspace()">⌫</button>
+                    </div>
+
+                    <div class="cust-pad-actions">
+                        <button class="cust-pad-action-btn secondary" onclick="custSearchPadClear()">C</button>
+                        <button class="cust-pad-action-btn" onclick="custSearchPadOk()">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modal-customer-add" class="modal">
+        <div class="modal-content" style="max-width: 600px; height: auto;">
+            <div class="modal-header">
+                <span id="cust-modal-title">Nový zákazník</span>
+                <span class="close-x" onclick="closeModal('modal-customer-add')">×</span>
+            </div>
+            <div class="modal-body" style="padding: 20px; display:block;">
+                <div class="form-grid">
+                    <div class="form-group"><label>Jméno</label><input type="text" id="inp-cust-firstname"></div>
+                    <div class="form-group"><label>Příjmení</label><input type="text" id="inp-cust-lastname"></div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Číslo zákazníka</label><input type="text" id="inp-cust-number"></div>
+                    <div class="form-group"><label>EAN (Kód karty)</label><input type="text" id="inp-cust-ean"></div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Telefon</label><input type="text" id="inp-cust-phone"></div>
+                    <div class="form-group"><label>E-mail</label><input type="email" id="inp-cust-email"></div>
+                </div>
+                <div class="form-group">
+                    <label>Kredit (Kč)</label>
+                    <input type="number" id="inp-cust-start-credit">
+                </div>
+
+          <div class="form-group">
+            <label>Sleva (%)</label>
+            <input type="number" id="inp-cust-discount" placeholder="např. 10" min="0" max="100" step="0.01">
+          </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-save-settings" onclick="saveCustomerForm()">✔ Uložit zákazníka</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-customer-history" class="modal">
+        <div class="modal-content" style="max-width: 800px; height: 80%;">
+            <div class="modal-header">
+                <span id="history-modal-title">Historie nákupů</span>
+                <span class="close-x" onclick="closeModal('modal-customer-history')">×</span>
+            </div>
+            <div class="modal-body" style="padding: 20px; display: flex; flex-direction: column;">
+                <div class="import-table-container">
+                    <table class="import-table">
+                        <thead><tr><th>Datum</th><th>Doklad</th><th>Položky</th><th>Celkem</th><th>Typ</th></tr></thead>
+                        <tbody id="history-list-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-cancel-settings" onclick="closeModal('modal-customer-history')">Zavřít</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-import-preview" class="modal">
+        <div class="modal-content" style="max-width: 800px; height: 80%;">
+            <div class="modal-header">
+                <span>Náhled importu</span>
+                <span class="close-x" onclick="closeModal('modal-import-preview')">×</span>
+            </div>
+            <div class="modal-body" style="display: flex; flex-direction: column; padding: 20px;">
+                <div class="import-summary" id="import-summary-text">...</div>
+                <div class="import-table-container">
+                    <table class="import-table">
+                        <thead><tr><th>Číslo</th><th>Jméno</th><th>Příjmení</th><th>EAN</th><th>Kontakt</th><th>Kredit</th></tr></thead>
+                        <tbody id="import-preview-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-cancel-settings" onclick="closeModal('modal-import-preview')">Zrušit</button>
+                <button class="btn-action btn-save-settings" onclick="confirmImport()">✔ Potvrdit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-attendance-terminal" class="modal">
+        <div class="modal-content" style="width: 850px; max-width: 95%; height: auto;">
+            <div class="modal-header">
+                <span>⏱ Terminál docházky</span>
+                <span class="close-x" onclick="closeModal('modal-attendance-terminal')">×</span>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <div class="att-container">
+                    <div class="att-left">
+                        <div class="att-display" id="att-pin-display"></div>
+                        <div class="att-keypad">
+                            <button class="att-key" onclick="attPinInput(1)">1</button><button class="att-key" onclick="attPinInput(2)">2</button><button class="att-key" onclick="attPinInput(3)">3</button>
+                            <button class="att-key" onclick="attPinInput(4)">4</button><button class="att-key" onclick="attPinInput(5)">5</button><button class="att-key" onclick="attPinInput(6)">6</button>
+                            <button class="att-key" onclick="attPinInput(7)">7</button><button class="att-key" onclick="attPinInput(8)">8</button><button class="att-key" onclick="attPinInput(9)">9</button>
+                            <button class="att-key" onclick="attPinClear()" style="color:red">C</button><button class="att-key" onclick="attPinInput(0)">0</button><button class="att-key" onclick="attPinInput('')">&nbsp;</button>
+                        </div>
+                        <div class="att-msg" id="att-message"></div>
+                    </div>
+                    <div class="att-right">
+                        <div class="att-actions">
+                            <button class="att-btn att-btn-in" onclick="handleAttendanceAction('IN')">🌞<br>PŘÍCHOD</button>
+                            <button class="att-btn att-btn-out" onclick="handleAttendanceAction('OUT')">🏠<br>KONEC SMĚNY</button>
+                            <button class="att-btn att-btn-lunch-start" onclick="handleAttendanceAction('LUNCH_START')">🍲<br>OBĚD ODCHOD</button>
+                            <button class="att-btn att-btn-lunch-end" onclick="handleAttendanceAction('LUNCH_END')">😋<br>OBĚD NÁVRAT</button>
+                        </div>
+                        <button class="att-btn att-btn-who" onclick="showWhoIsWorking()">👥 KDO JE V PRÁCI?</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-active-employees" class="modal">
+        <div class="modal-content" style="width: 400px; height: auto;">
+            <div class="modal-header"><span>Kdo je v práci?</span><span class="close-x" onclick="closeModal('modal-active-employees')">×</span></div>
+            <div class="modal-body" style="padding: 20px;">
+                <div id="active-employees-list" style="font-size:1.2rem;"></div>
+            </div>
+            <div class="modal-footer"><button class="btn-action btn-cancel-settings" onclick="closeModal('modal-active-employees')">Zavřít</button></div>
+        </div>
+    </div>
+
+    <div id="modal-employee-add" class="modal">
+        <div class="modal-content" style="max-width: 700px; height: auto;">
+            <div class="modal-header"><span id="emp-modal-title">Zaměstnanec</span><span class="close-x" onclick="closeModal('modal-employee-add')">×</span></div>
+            <div class="modal-body" style="padding: 20px; display:block;">
+                <div class="form-grid">
+                    <div class="form-group"><label>Jméno</label><input type="text" id="inp-emp-firstname"></div>
+                    <div class="form-group"><label>Příjmení</label><input type="text" id="inp-emp-lastname"></div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Adresa</label><input type="text" id="inp-emp-address"></div>
+                    <div class="form-group"><label>Telefon</label><input type="text" id="inp-emp-phone"></div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Dat. nar.</label><input type="date" id="inp-emp-dob"></div>
+                    <div class="form-group"><label>Os. číslo</label><input type="text" id="inp-emp-personalid"></div>
+                </div>
+                <div class="form-group"><label style="color:#0078d4; font-size:1.1rem;">PIN (pro přihlášení)</label><input type="number" id="inp-emp-pin" placeholder="1234" style="font-weight:bold; letter-spacing: 2px;"></div>
+				<div style="margin-top: 15px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px;">
+    <p style="font-weight: bold; margin-bottom: 10px; color: #333; border-bottom: 1px solid #eee; padding-bottom: 5px;">Oprávnění role:</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <label><input type="checkbox" id="chk-rights-settings"> Vstup do Nastavení</label>
+        <label><input type="checkbox" id="chk-rights-storno"> Provádět Storno</label>
+        <label><input type="checkbox" id="chk-rights-dashboard"> Vidět tržby (Dashboard)</label>
+        <label><input type="checkbox" id="chk-rights-closing"> Denní Uzávěrka</label>
+        <label><input type="checkbox" id="chk-rights-discount"> Dávat slevy</label>
+        <label><input type="checkbox" id="chk-rights-closingReceipts"> Denní uzávěrka - účtenky</label>
+        <label><input type="checkbox" id="chk-rights-receipts"> Účtenky (prohlížení / tisk / smazání)</label>
+        <span style="visibility:hidden"></span>
+    </div>
+</div>
+                <hr style="margin: 20px 0;">
+                <div class="form-grid">
+                    <div class="form-group"><label>Mzda/h (Kč)</label><input type="number" id="inp-emp-rate"></div>
+                    <div style="display:flex; gap:10px;">
+                        <div class="form-group" style="flex:1"><label>% Víkend</label><input type="number" id="inp-emp-surcharge-we" placeholder="0"></div>
+                        <div class="form-group" style="flex:1"><label>% Svátek</label><input type="number" id="inp-emp-surcharge-hol" placeholder="0"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer"><button class="btn-action btn-save-settings" onclick="saveEmployeeForm()">✔ Uložit</button></div>
+        </div>
+    </div>
+
+    <div id="modal-attendance-report" class="modal">
+        <div class="modal-content full-screen">
+            <div class="modal-header">
+                <span>Výkaz docházky</span>
+                <span class="close-x" onclick="closeModal('modal-attendance-report')">×</span>
+            </div>
+            <div class="modal-body" style="flex-direction: column;">
+                
+                <div class="no-print att-report-controls">
+                    <label style="font-weight:bold;">Měsíc: 
+                        <input type="month" id="report-month-picker" onchange="renderAttendanceReportByMode()" class="att-control">
+                    </label>
+                    
+                    <label style="font-weight:bold;">Zaměstnanec:
+                        <select id="report-employee-filter" onchange="renderAttendanceReportByMode()" class="att-control">
+                            <option value="ALL">Všichni zaměstnanci</option>
+                        </select>
+                    </label>
+
+                    <div class="att-print-options">
+                        <span style="font-weight:bold; color:#333;">Možnosti tisku:</span>
+                        <label style="display:flex; gap:6px; align-items:center; cursor:pointer;">
+                            <input type="radio" name="att-print-mode" value="DETAIL" checked onchange="renderAttendanceReportByMode()">
+                            Detailní výkaz
+                        </label>
+                        <label style="display:flex; gap:6px; align-items:center; cursor:pointer;">
+                            <input type="radio" name="att-print-mode" value="SUMMARY" onchange="renderAttendanceReportByMode()">
+                            Celkový přehled
+                        </label>
+                    </div>
+
+                    <button class="func-btn" style="padding: 10px 20px; background: #2c3e50;" onclick="printAttendanceReport()">🖨 TISKNOUT VÝKAZ</button>
+                </div>
+
+                <div id="attendance-print-area" class="att-report-preview">
+                    <div id="report-tables-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export zaměstnanců + docházky do externí aplikace (JSON) -->
+    <div id="modal-attendance-export" class="modal">
+        <div class="modal-content" style="max-width: 760px;">
+            <div class="modal-header">
+                <span>Export docházky (externí aplikace)</span>
+                <span class="close-x" onclick="closeModal('modal-attendance-export')">×</span>
+            </div>
+            <div class="modal-body" style="padding: 20px; display:block;">
+                <div style="color:#555; margin-bottom: 12px; line-height:1.4;">
+                    Exportuje <b>zaměstnance</b> a <b>docházku</b> do souboru JSON.
+                    Soubor následně naimportujete do naší externí aplikace (Mac).
+                </div>
+
+                <div class="form-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; align-items:end;">
+                    <div class="form-group">
+                        <label>Od</label>
+                        <input type="date" id="att-export-from" style="padding:10px; width:100%; font-size:1.05rem;">
+                    </div>
+                    <div class="form-group">
+                        <label>Do</label>
+                        <input type="date" id="att-export-to" style="padding:10px; width:100%; font-size:1.05rem;">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; margin-bottom:14px;">
+                    <button class="btn btn-secondary" onclick="attExportPreset('THIS_MONTH')">Tento měsíc</button>
+                    <button class="btn btn-secondary" onclick="attExportPreset('LAST_MONTH')">Minulý měsíc</button>
+                    <button class="btn btn-secondary" onclick="attExportPreset('THIS_YEAR')">Tento rok</button>
+                    <button class="btn btn-secondary" onclick="attExportPreset('ALL')">Vše</button>
+                </div>
+
+                <div id="att-export-stats" style="padding: 12px; border:1px solid #eee; border-radius: 10px; background:#fafafa; color:#333; font-size: 14px;"></div>
+            </div>
+            <div class="modal-footer" style="display:flex; justify-content: space-between; gap:10px;">
+                <button class="btn-action" style="background:#bdc3c7; color:#2c3e50;" onclick="closeModal('modal-attendance-export')">Zavřít</button>
+                <button class="btn-action" style="background:#0078d4;" onclick="exportAttendanceToExternalApp()">⬇ Exportovat JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-attendance-edit" class="modal">
+        <div class="modal-content" style="max-width: 500px; height: auto;">
+            <div class="modal-header">
+                <span id="att-edit-title">Úprava záznamu</span>
+                <span class="close-x" onclick="closeModal('modal-attendance-edit')">×</span>
+            </div>
+            <div class="modal-body" style="padding: 20px; display:block;">
+                <div class="form-group">
+                    <label>Typ události</label>
+                    <select id="att-edit-type" style="width:100%; padding:10px; margin-bottom:15px; font-size:1.1rem;">
+                        <option value="IN">🌞 PŘÍCHOD</option>
+                        <option value="OUT">🏠 ODCHOD</option>
+                        <option value="LUNCH_START">🍲 OBĚD ODCHOD</option>
+                        <option value="LUNCH_END">😋 OBĚD NÁVRAT</option>
+                    </select>
+                </div>
+                
+                <div class="form-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div class="form-group">
+                        <label>Datum</label>
+                        <input type="date" id="att-edit-date" style="padding:10px; width:100%; font-size:1.1rem;">
+                    </div>
+                    <div class="form-group">
+                        <label>Čas</label>
+                        <input type="time" id="att-edit-time-only" style="padding:10px; width:100%; font-size:1.1rem;">
+                    </div>
+                </div>
+
+                <input type="hidden" id="att-edit-id"> 
+                <input type="hidden" id="att-edit-empid">
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: space-between;">
+                <button class="btn-action" style="background:var(--danger); color:white; padding:10px 20px; border-radius:4px; font-weight:bold;" onclick="deleteAttendanceRecord()">🗑️ Smazat</button>
+                <button class="btn-action btn-save-settings" style="background:var(--success); color:white; padding:10px 20px; border-radius:4px; font-weight:bold;" onclick="saveAttendanceRecord()">✔ Uložit změny</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-item-edit" class="modal">
+        <div class="modal-content" style="max-width:800px;">
+            <div class="modal-header">
+                <span id="item-edit-title">Úprava</span>
+                <span class="close-x" onclick="closeModal('modal-item-edit')">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="item-edit-grid">
+                    <div class="item-edit-section">
+                        <h3>Množství</h3>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="changeEditQty(-1)">-</button>
+                            <span class="qty-display" id="item-edit-qty">1</span>
+                            <button class="qty-btn" onclick="changeEditQty(1)">+</button>
+                        </div>
+                        <button class="delete-btn-large" onclick="deleteEditedItem()">🗑️ ODSTRANIT</button>
+                    </div>
+                    <div class="item-edit-section">
+                        <h3>Sleva</h3>
+                        <div class="discount-grid"></div>
+                        <div class="custom-discount-row">
+                            <div class="custom-input-wrapper">
+                                <label>%</label>
+                                <input type="number" id="custom-percent-input" readonly inputmode="none" onclick="openDiscountNumberPad('percent')" oninput="onCustomPercentChange(this.value)">
+                            </div>
+                            <div class="custom-input-wrapper">
+                                <label>Cena</label>
+                                <input type="number" id="custom-price-input" readonly inputmode="none" onclick="openDiscountNumberPad('price')" oninput="onCustomPriceChange(this.value)">
+                            </div>
+                        </div>
+                        <div style="margin-top:15px;text-align:right;">Celkem: <b id="item-edit-final-price">0</b></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="big-btn" style="background:var(--success);color:white;" onclick="saveItemEdit()">✔ Uložit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-payment" class="modal">
+        <div class="modal-content" style="height:85%;max-width:950px;">
+            <div class="modal-header" id="pay-modal-header">
+                <span id="pay-modal-title">Platba</span>
+                <span class="close-x" onclick="closeModal('modal-payment')">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="pay-grid">
+                    <div class="discount-section">
+                        <h3 style="margin-top:0">Sleva</h3>
+                        
+                        <div id="payment-discount-grid" class="discount-grid"></div>
+                        
+                        <div class="custom-total-discount-wrapper">
+                            <label>Sleva (Kč)</label>
+                            <input type="number" id="global-disc-input" readonly onclick="openGlobalDiscountInput()">
+                        </div>
+                    </div>
+                    
+                    <div class="method-section">
+                        <div class="pay-display-container">
+                            <div class="pay-label">K ÚHRADĚ</div>
+                            <div id="pay-modal-total">0 Kč</div>
+                        </div>
+                        <button class="big-btn modal-cust-btn" id="pay-modal-cust-btn" onclick="openCustomerSelect()">👤 Zákazník</button>
+                        <div id="credit-payment-container" style="display:none;">
+                            <button class="big-btn method-credit" onclick="finishPayment('KREDIT')">💎 KREDITEM (<span id="pay-cust-balance">0</span>)</button>
+                        </div>
+                        <div style="display:flex;gap:15px;margin-top:10px;">
+                            <button class="big-btn method-cash" style="flex:1" onclick="finishPayment('HOTOVĚ')">💵 HOTOVĚ</button>
+                            <button class="big-btn method-card" style="flex:1" onclick="finishPayment('KARTOU')">💳 KARTOU</button>
+                        </div>
+                        <div id="partial-pay-info" style="display:none;background:#fff0f0;padding:10px;text-align:center;font-weight:bold;color:red;"></div>
+                        <button class="big-btn back-btn" onclick="closeModal('modal-payment')">🔙 ZPĚT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="modal-print" class="modal">
+        <div class="modal-content" style="max-width:500px;height:auto;">
+            <div class="modal-header"><span>Účtenka</span></div>
+            <div class="modal-body" style="background:#ccc;display:flex;justify-content:center;padding:20px;">
+                <div id="receipt-preview-area"></div>
+            </div>
+            <div class="modal-footer" style="display:flex; gap:20px; justify-content:space-between;">
+                <button class="big-btn" style="flex:1; background:#7f8c8d; color:white;" onclick="closeModal('modal-print')">Bez tisku</button>
+                <button class="big-btn" style="flex:1; background:var(--primary); color:white;" onclick="printReceipt()">🖨 TISKNOUT</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="modal-closing" class="modal"><div class="modal-content"><div class="modal-header"><span>Denní uzávěrka</span><span class="close-x" onclick="closeModal('modal-closing')">×</span></div><div class="modal-body" style="padding:20px;display:flex;flex-direction:column;"><h1 style="text-align:center;margin:0 0 30px;">Dnešní přehled</h1><div id="closing-summary" style="display:flex;justify-content:space-around;font-size:1.5rem;"><div><div>Celkem</div><div style="font-weight:bold;" id="closing-total">0 Kč</div></div><div><div>Hotově</div><div style="font-weight:bold;color:#f39c12;" id="closing-cash">0 Kč</div></div><div><div>Kartou</div><div style="font-weight:bold;color:#8e44ad;" id="closing-card">0 Kč</div></div><div><div>Kredit</div><div style="font-weight:bold;color:var(--purple);" id="closing-credit">0 Kč</div></div></div><hr style="width:100%;margin:20px 0;"><div id="closing-list" style="flex:1;overflow-y:auto;"></div><div id="closing-footer-actions" style="margin-top:20px;text-align:center;"><button class="big-btn" style="background:var(--primary); color:white; width:100%; border:none;" onclick="printDailyClosing()">🖨️ TISKNOUT OFICIÁLNÍ UZÁVĚRKU</button></div></div></div></div>
+    
+    <div id="modal-trans-options" class="modal"><div class="modal-content" style="max-width:500px;height:auto;"><div class="modal-header"><span id="trans-opt-title">Možnosti</span><span class="close-x" onclick="closeModal('modal-trans-options')">×</span></div><div class="modal-body" style="padding:20px;display:flex;flex-direction:column;gap:15px;"><button class="big-btn" style="background:var(--primary);color:white;" onclick="reprintTransaction()">🖨 Kopie</button><button class="big-btn" style="background:var(--danger);color:white;" onclick="stornoTransaction()">❌ STORNO</button></div></div></div>
+    
+    <div id="modal-alert" class="modal"><div class="modal-content" style="width:400px;height:auto;"><div class="modal-header" style="background:var(--warning);color:var(--dark);"><span>Upozornění</span></div><div class="modal-body" style="padding:30px;text-align:center;font-size:1.2rem;"><div id="alert-msg-content"></div></div><div class="modal-footer" style="text-align:center;"><button class="big-btn" style="background:var(--dark);color:white;padding:10px 40px;" onclick="closeModal('modal-alert')">OK</button></div></div></div>
+    
+    <div id="modal-confirm" class="modal"><div class="modal-content" style="width:400px;height:auto;"><div class="modal-header" style="background:var(--primary);color:white;"><span>Otázka</span></div><div class="modal-body" style="padding:30px;text-align:center;font-size:1.2rem;"><div id="confirm-msg-content"></div></div><div class="modal-footer" style="text-align:center;display:flex;gap:10px;"><button class="big-btn" style="background:var(--danger);color:white;flex:1;" onclick="resolveConfirm(false)">NE</button><button class="big-btn" style="background:var(--success);color:white;flex:1;" onclick="resolveConfirm(true)">ANO</button></div></div></div>
+    
+    <div id="modal-input" class="modal">
+      <div class="modal-content touch-modal" style="max-width:560px;">
+        <div class="modal-header">
+          <h2 id="input-modal-title" style="margin:0;">Zadejte hodnotu</h2>
+          <button class="icon-close" onclick="cancelInput()" aria-label="Zavřít"></button>
+        </div>
+        <div class="modal-body">
+          <div class="touch-input-row">
+            <input id="input-display-val" class="input touch-big-input" inputmode="none" autocomplete="off" placeholder="" readonly />
+            <button class="touch-icon-btn icon-backspace" onclick="keypadBackspace()" aria-label="Smazat znak"></button>
+            <button class="touch-icon-btn icon-clear" onclick="keypadClear()" aria-label="Vymazat"></button>
+          </div>
+          <div class="touch-numpad" role="group" aria-label="Číselník">
+            <button class="num-key" onclick="keypadAppend('1')">1</button>
+            <button class="num-key" onclick="keypadAppend('2')">2</button>
+            <button class="num-key" onclick="keypadAppend('3')">3</button>
+            <button class="num-key" onclick="keypadAppend('4')">4</button>
+            <button class="num-key" onclick="keypadAppend('5')">5</button>
+            <button class="num-key" onclick="keypadAppend('6')">6</button>
+            <button class="num-key" onclick="keypadAppend('7')">7</button>
+            <button class="num-key" onclick="keypadAppend('8')">8</button>
+            <button class="num-key" onclick="keypadAppend('9')">9</button>
+            <button class="num-key num-key-secondary" onclick="keypadAppend('.')">,</button>
+            <button class="num-key" onclick="keypadAppend('0')">0</button>
+            <button class="num-key num-key-secondary" onclick="keypadAppend('-')">−</button>
+          </div>
+        </div>
+        <div class="modal-footer input-modal-footer">
+          <button class="btn btn-warning touch-action-btn touch-action-cancel" onclick="cancelInput()">Zrušit</button>
+          <button class="btn btn-success touch-action-btn touch-action-ok" onclick="confirmInput()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-product-editor" class="modal admin-products-edit">
+      <div class="modal-content" style="max-width:720px;">
+        <div class="modal-header">
+          <h2 id="prod-edit-title" style="margin:0;">Produkt</h2>
+          <button class="icon-close" onclick="closeModal('modal-product-editor')" aria-label="Zavřít"></button>
+        </div>
+
+        <div class="prod-editor-pad">
+        <div class="prod-form">
+          <div class="field">
+            <label>Název</label>
+            <input id="prod-edit-name" class="input" />
+          </div>
+
+          <div class="field">
+            <label>Cena (Kč)</label>
+            <input id="prod-edit-price" class="input" type="number" step="0.01" />
+          </div>
+
+          <div class="field">
+            <label>DPH</label>
+            <select id="prod-edit-vat" class="input">
+              <option value="0">0%</option>
+              <option value="12">12%</option>
+              <option value="21">21%</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Kategorie</label>
+            <select id="prod-edit-category" class="input"></select>
+          </div>
+
+          <div class="field">
+            <label>PLU</label>
+            <input id="prod-edit-order" class="input" type="number" />
+          </div>
+
+          <div class="field">
+            <label>EAN</label>
+            <input id="prod-edit-ean" class="input" />
+          </div>
+
+          <div class="field">
+            <label>Barva</label>
+            <select id="prod-edit-color" class="input"></select>
+          </div>
+
+          <div class="field checkbox-field" style="grid-column: span 2;">
+            <label><input type="checkbox" id="prod-edit-visible" /> Viditelné v pokladně</label>
+          </div>
+
+          <div class="field checkbox-field" style="grid-column: span 2;">
+            <label><input type="checkbox" id="prod-edit-showonmain" /> Zobrazit na hlavní straně</label>
+          </div>
+
+          <div class="field checkbox-field">
+            <label><input type="checkbox" id="prod-edit-openprice" /> Volná cena</label>
+          </div>
+
+          <div class="field checkbox-field">
+            <label><input type="checkbox" id="prod-edit-hasqty" /> Má default množství</label>
+          </div>
+
+          <div class="field">
+            <label>Default množství</label>
+            <input id="prod-edit-qty" class="input" type="number" step="0.01" />
+          </div>
+
+          <div class="field" style="grid-column: span 2;">
+            <label>Obrázek</label>
+            <div id="prod-edit-image-area" class="prod-image-area"></div>
+          </div>
+        </div>
+
+        <div class="prod-editor-actions" style="display:flex; justify-content:space-between; gap:10px; margin-top:16px;">
+          <button id="prod-edit-delete-btn" class="big-btn" style="background:var(--danger); display:none;" onclick="deleteProductFromModal()">Smazat</button>
+          <div style="display:flex; gap:10px; margin-left:auto;">
+            <button class="big-btn" onclick="closeModal('modal-product-editor')">Zrušit</button>
+            <button class="big-btn" style="background:var(--success);" onclick="saveProductFromModal()">Uložit</button>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- VÝBĚR PRODUKTU DO PRÁZDNÉ POZICE (edit režim) -->
+    <div id="modal-slot-picker" class="modal">
+      <div class="modal-content" style="max-width:720px; width:92%;">
+        <div class="modal-header">
+          <span id="slot-picker-title">Přidat produkt</span>
+          <span class="close-x" onclick="closeModal('modal-slot-picker')">×</span>
+        </div>
+        <div class="modal-body" style="padding:16px; display:block; overflow:auto;">
+          <input id="slot-picker-search" class="input" style="width:100%; max-width:520px; font-size:1.1rem; padding:12px 14px; border-radius:12px; border:1px solid rgba(0,0,0,0.12);" placeholder="Hledat produkt…" oninput="renderSlotPickerList(this.value)" />
+          <div id="slot-picker-list" class="slot-picker-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN PIN (start + odhlásit) -->
+    <div id="modal-login-pin" class="modal" style="display:none; z-index: 9999;">
+        <div class="modal-content login-pin-box">
+            <div class="login-pin-head">
+                <div class="login-pin-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <i class="fa-solid fa-cash-register"></i>
+                </div>
+                <div class="login-pin-title">Odemknout pokladnu</div>
+                <div class="login-pin-subtitle">Zadejte PIN pro přihlášení</div>
+            </div>
+
+            <div class="login-pin-body">
+                <div class="login-pin-user" id="login-pin-user">&nbsp;</div>
+                <div class="login-pin-display" id="login-pin-display" aria-label="PIN"></div>
+                <div class="login-pin-msg" id="login-pin-msg"></div>
+
+                <div class="login-pin-pad">
+                    <button class="login-key" onclick="loginPinPress('1')">1</button>
+                    <button class="login-key" onclick="loginPinPress('2')">2</button>
+                    <button class="login-key" onclick="loginPinPress('3')">3</button>
+                    <button class="login-key login-key-back" onclick="loginPinBackspace()"><i class="fa-solid fa-delete-left"></i></button>
+
+                    <button class="login-key" onclick="loginPinPress('4')">4</button>
+                    <button class="login-key" onclick="loginPinPress('5')">5</button>
+                    <button class="login-key" onclick="loginPinPress('6')">6</button>
+                    <button class="login-key login-key-danger" onclick="loginPinClear()">Clear</button>
+
+                    <button class="login-key" onclick="loginPinPress('7')">7</button>
+                    <button class="login-key" onclick="loginPinPress('8')">8</button>
+                    <button class="login-key" onclick="loginPinPress('9')">9</button>
+                    <button class="login-key login-key-enter" onclick="loginPinSubmit()">OK</button>
+
+                    <button class="login-key login-key-ghost" disabled>&nbsp;</button>
+                    <button class="login-key" onclick="loginPinPress('0')">0</button>
+                    <button class="login-key login-key-ghost" disabled>&nbsp;</button>
+                    <button class="login-key login-key-ghost" disabled>&nbsp;</button>
+                </div>
+
+                <div class="login-pin-extra-actions">
+                    <button class="login-exit-app" onclick="loginPinExitApp()">Ukončit program</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-password-dialog" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><span>Heslo administrátora</span></div>
+            <div class="modal-body" style="padding:20px; display:block;">
+                <p style="text-align:center; margin-bottom:10px;">Zadejte PIN pro vstup do nastavení</p>
+                <input type="password" id="password-display-val">
+                <div class="input-modal-footer">
+                    <button class="btn-large-dialog btn-dialog-cancel" onclick="resolvePassword(null)">Zrušit</button>
+                    <button class="btn-large-dialog btn-dialog-confirm" onclick="confirmPassword()">Odemknout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-settings" class="modal">
+        <div class="modal-content full-screen">
+            <div class="modal-header"><span>Nastavení</span></div>
+            <div class="modal-body">
+                <div class="settings-layout" style="display: flex; height: 100%; overflow: hidden;">
+                    
+                    <div class="settings-sidebar">
+                        <div class="settings-menu-section">
+                            <div class="settings-menu-section-title">HLAVNÍ MENU</div>
+                            <button class="settings-menu-item active" onclick="switchTab('tab-basic', this)">Základní nastavení</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-printer', this)">Tiskárna</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-discounts', this)">Slevy</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-manager', this)">Licence / Manager</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-employees', this)">Zaměstnanci</button>
+                            <button id="btn-tab-receipts" class="settings-menu-item" onclick="openSettingsReceiptsTab(this)">Účtenky</button>
+                        </div>
+
+                        <div class="settings-menu-section">
+                            <button class="settings-menu-item" onclick="switchTab('tab-products', this)">Produkty</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-categories', this)">Kategorie</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-customers', this)">Zákazníci</button>
+                            <button class="settings-menu-item" onclick="switchTab('tab-eet', this)">EET</button>
+                        </div>
+
+                        <button class="settings-menu-item" onclick="switchTab('tab-dashboard', this)">Dashboard</button>
+                    </div>
+
+                    <div class="settings-content-area" style="display: flex; flex-direction: column; flex: 1; height: 100%; overflow: hidden; padding: 0;">
+
+
+                        <div class="settings-top-actions">
+                            <button id="settingsCancelBtn" class="btn-action btn-cancel-settings" onclick="closeModal('modal-settings')" style="margin:0;">✕ Zrušit</button>
+                            <button id="settingsSaveBtn" class="btn-action btn-save-settings" onclick="saveSettingsAndClose()" style="margin:0;">✔ Uložit</button>
+                        </div>
+
+                        <div class="settings-scroll-container" style="flex: 1; overflow-y: auto; padding: 20px;">
+
+                            <div id="tab-basic" class="tab-content active">
+                                <h2 style="margin:0 0 14px 0;">Základní nastavení</h2>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Firma a prodejna</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>IČO</label>
+                                            <div class="inline-row">
+                                                <input id="company-ico" type="text" placeholder="Zadejte IČO">
+                                                <button class="btn btn-secondary" onclick="fetchAresCompany()">Načíst údaje</button>
+                                            </div>
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-ico" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>DIČ</label>
+                                            <input id="company-dic" type="text" placeholder="CZ...">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-dic" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>Název firmy</label>
+                                            <input id="company-name" type="text" placeholder="Název firmy">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-company" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>Název prodejny</label>
+                                            <input id="company-store" type="text" placeholder="Název prodejny">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-store" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field" style="grid-column:1 / -1;">
+                                            <label>Ulice</label>
+                                            <input id="company-street" type="text" placeholder="Ulice a číslo">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-address" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>Město</label>
+                                            <input id="company-city" type="text" placeholder="Město">
+                                        </div>
+
+                                        <div class="field">
+                                            <label>PSČ</label>
+                                            <input id="company-psc" type="text" placeholder="123 45">
+                                        </div>
+
+                                        <div class="field">
+                                            <label>Telefon</label>
+                                            <input id="company-phone" type="text" placeholder="">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-phone" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>Mobil</label>
+                                            <input id="company-mobile" type="text" placeholder="">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-mobile" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>WWW</label>
+                                            <input id="company-www" type="text" placeholder="">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-www" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label>Obchodní rejstřík / Poznámka</label>
+                                            <input id="company-or" type="text" placeholder="">
+                                            <div class="inline-row inline-row-tight">
+                                                <label class="mini-check"><input id="print-or" type="checkbox"> Tisknout</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">DPH</h3>
+                                    <div class="inline-row" style="justify-content:space-between;">
+                                        <div>Firma je plátce DPH</div>
+                                        <label class="switch"><input id="set-vat-payer" type="checkbox"><span class="slider"></span></label>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Číslování účtenek</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Prefix (volitelné)</label>
+                                            <input id="set-receipt-prefix" type="text" placeholder="např. A-">
+                                        </div>
+                                        <div class="field">
+                                            <label>Další číslo účtenky</label>
+                                            <input id="set-receipt-num" type="number" min="1" step="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Rozložení prodejních tlačítek</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Sloupce</label>
+                                            <input id="set-grid-cols" type="number" min="3" max="8">
+                                        </div>
+                                        <div class="field">
+                                            <label>Řádky</label>
+                                            <input id="set-grid-rows" type="number" min="2" max="8">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-printer" class="tab-content">
+                                <h2 style="margin:0 0 14px 0;">Tiskárna</h2>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Výběr tiskárny</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field" style="grid-column: 1 / -1;">
+                                            <label>Pokladní tiskárna (Windows)</label>
+                                            <select id="set-printer-device">
+                                                <option value="">(Načítám tiskárny…)</option>
+                                            </select>
+                                            <div id="printer-device-hint" style="margin-top:8px; font-size:0.9em; color:#666; line-height:1.35;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Pokladní páska</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Šířka pásky</label>
+                                            <select id="set-printer-width">
+                                                <option value="80">80 mm</option>
+                                                <option value="58">58 mm</option>
+                                            </select>
+                                        </div>
+                                        <div class="field">
+                                            <label>Automaticky tisknout po zaplacení</label>
+                                            <label class="switch" style="margin-top:6px;"><input id="set-auto-print" type="checkbox"><span class="slider"></span></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Vzhled tisku (písmo a okraje)</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Velikost písma (tisk) %</label>
+                                            <input id="set-printer-font-scale" type="number" min="50" max="150" step="5" placeholder="90">
+                                        </div>
+                                        <div class="field">
+                                            <label>Typ písma (volitelné)</label>
+                                            <select id="set-printer-font-family">
+                                                <option value="">Výchozí (monospace)</option>
+                                                <option value="monospace">Monospace (doporučeno)</option>
+                                                <option value="'Courier New', monospace">Courier New</option>
+                                                <option value="Consolas, monospace">Consolas</option>
+                                                <option value="Arial, sans-serif">Arial</option>
+                                                <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Okraj vlevo (mm)</label>
+                                            <input id="set-printer-margin-left" type="number" min="0" max="20" step="0.5" placeholder="0">
+                                        </div>
+                                        <div class="field">
+                                            <label>Okraj vpravo (mm)</label>
+                                            <input id="set-printer-margin-right" type="number" min="0" max="20" step="0.5" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Okraj nahoře (mm)</label>
+                                            <input id="set-printer-margin-top" type="number" min="0" max="20" step="0.5" placeholder="0">
+                                        </div>
+                                        <div class="field">
+                                            <label>Okraj dole (mm)</label>
+                                            <input id="set-printer-margin-bottom" type="number" min="0" max="20" step="0.5" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div style="margin-top:8px; font-size:0.9em; color:#666; line-height:1.35;">
+                                        Tip: pokud se na papíře ořezává cena, zvyšte <b>okraj vpravo</b> nebo snižte <b>velikost písma</b>.
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Hlavička účtenky (max 8 řádků)</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field"><label>Řádek 1</label><input id="printer-header-1" type="text"></div>
+                                        <div class="field"><label>Řádek 2</label><input id="printer-header-2" type="text"></div>
+                                        <div class="field"><label>Řádek 3</label><input id="printer-header-3" type="text"></div>
+                                        <div class="field"><label>Řádek 4</label><input id="printer-header-4" type="text"></div>
+                                        <div class="field"><label>Řádek 5</label><input id="printer-header-5" type="text"></div>
+                                        <div class="field"><label>Řádek 6</label><input id="printer-header-6" type="text"></div>
+                                        <div class="field"><label>Řádek 7</label><input id="printer-header-7" type="text"></div>
+                                        <div class="field"><label>Řádek 8</label><input id="printer-header-8" type="text"></div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Patička účtenky (max 8 řádků)</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field"><label>Řádek 1</label><input id="printer-footer-1" type="text"></div>
+                                        <div class="field"><label>Řádek 2</label><input id="printer-footer-2" type="text"></div>
+                                        <div class="field"><label>Řádek 3</label><input id="printer-footer-3" type="text"></div>
+                                        <div class="field"><label>Řádek 4</label><input id="printer-footer-4" type="text"></div>
+                                        <div class="field"><label>Řádek 5</label><input id="printer-footer-5" type="text"></div>
+                                        <div class="field"><label>Řádek 6</label><input id="printer-footer-6" type="text"></div>
+                                        <div class="field"><label>Řádek 7</label><input id="printer-footer-7" type="text"></div>
+                                        <div class="field"><label>Řádek 8</label><input id="printer-footer-8" type="text"></div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Prázdné řádky na konci</h3>
+                                    <div class="settings-grid-2">
+                                        <div class="field">
+                                            <label>Počet řádků (1–10)</label>
+                                            <input id="printer-blank-lines" type="number" min="1" max="10" step="1">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-discounts" class="tab-content">
+                                <h2 style="margin:0 0 14px 0;">Nastavení slev</h2>
+                                <div class="settings-card">
+                                    <h3 style="margin:0 0 10px 0;">Tlačítka rychlých slev (%)</h3>
+                                    <div style="font-size:0.9em; color:#666; margin-bottom:15px; line-height:1.4;">
+                                        Zde si můžete nastavit hodnoty pro <b>6 tlačítek</b>, která se zobrazí při úpravě položky v košíku.<br>
+                                        <ul>
+                                            <li>Zadejte číslo pro slevu v procentech (např. <code>10</code> pro 10%).</li>
+                                            <li>Zadejte <code>0</code> pro tlačítko "Zrušit slevu".</li>
+                                            <li>Zadejte <code>100</code> pro tlačítko "GRÁTIS".</li>
+                                            <li>Pokud políčko necháte <b>prázdné</b>, tlačítko se v pokladně vůbec nezobrazí.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="settings-grid-2" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                                        <div class="field"><label>Tlačítko 1</label><input type="number" id="set-disc-1" placeholder="%"></div>
+                                        <div class="field"><label>Tlačítko 2</label><input type="number" id="set-disc-2" placeholder="%"></div>
+                                        <div class="field"><label>Tlačítko 3</label><input type="number" id="set-disc-3" placeholder="%"></div>
+                                        <div class="field"><label>Tlačítko 4</label><input type="number" id="set-disc-4" placeholder="%"></div>
+                                        <div class="field"><label>Tlačítko 5</label><input type="number" id="set-disc-5" placeholder="%"></div>
+                                        <div class="field"><label>Tlačítko 6</label><input type="number" id="set-disc-6" placeholder="%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-customers" class="tab-content">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                                    <h2 style="margin:0">Zákazníci</h2>
+                                    <div>
+                                        <button onclick="exportCustomersToCSV()" style="background:#2ecc71;color:white;padding:10px 20px;border-radius:6px;margin-right:10px;">Export</button>
+                                        <button onclick="document.getElementById('file-import-csv').click()" style="background:#f39c12;color:white;padding:10px 20px;border-radius:6px;margin-right:10px;">Import</button>
+                                        <input type="file" id="file-import-csv" accept=".csv" style="display:none;" onchange="handleCustomerImport(this)">
+                                        <button onclick="openCustomerModal('add')" style="background:var(--success);color:white;padding:10px 30px;font-weight:bold;border-radius:6px;">+ Nový</button>
+                                    </div>
+                                </div>
+                                <div class="settings-customers-split" id="settings-customers-split">
+                                  <div class="settings-customers-left">
+                                    <div class="settings-toolbar" style="margin-top:10px;">
+                                      <div class="settings-toolbar-left">
+                                        <div class="field" style="min-width:280px; flex:1;">
+                                          <label class="muted" style="display:block; margin-bottom:4px;">Vyhledat (jméno / číslo / EAN / mobil)</label>
+                                          <input id="settings-customers-search" type="text" placeholder="Hledat…" oninput="renderSettingsCustomers()" style="width:100%;">
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <table>
+                                        <thead><tr><th onclick="sortCustomers('number')">Číslo</th><th onclick="sortCustomers('name')">Jméno</th><th>EAN</th><th>Kontakt</th><th>Kredit</th><th>Akce</th></tr></thead>
+                                        <tbody id="settings-customers-body"></tbody>
+                                    </table>
+                                  </div>
+
+                                  <!-- Touch klávesnice pro hledání zákazníků v Nastavení (zobrazí se při tapnutí do vyhledávání) -->
+                                  <div class="customer-select-right" id="settings-cust-search-pad" style="display:none;">
+                                    <div id="settings-cust-pad-numeric" class="cust-pad-grid cust-pad-grid-num">
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('1')">1</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('2')">2</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('3')">3</button>
+
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('4')">4</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('5')">5</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('6')">6</button>
+
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('7')">7</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('8')">8</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('9')">9</button>
+
+                                      <button class="num-pad-btn secondary" onclick="settingsCustSearchPadShowAlpha()">ABC</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('0')">0</button>
+                                      <button class="num-pad-btn secondary" onclick="settingsCustSearchPadBackspace()">⌫</button>
+                                    </div>
+
+                                    <div id="settings-cust-pad-alpha" class="cust-pad-grid cust-pad-grid-alpha" style="display:none;">
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('A')">A</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('B')">B</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('C')">C</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('D')">D</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('E')">E</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('F')">F</button>
+
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('G')">G</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('H')">H</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('I')">I</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('J')">J</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('K')">K</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('L')">L</button>
+
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('M')">M</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('N')">N</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('O')">O</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('P')">P</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('Q')">Q</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('R')">R</button>
+
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('S')">S</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('T')">T</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('U')">U</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('V')">V</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('W')">W</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('X')">X</button>
+
+                                      <button class="num-pad-btn secondary" onclick="settingsCustSearchPadShowNumeric()">123</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('Y')">Y</button>
+                                      <button class="num-pad-btn" onclick="settingsCustSearchPadPress('Z')">Z</button>
+                                      <button class="num-pad-btn secondary" style="grid-column: span 2;" onclick="settingsCustSearchPadPress(' ')">Mezera</button>
+                                      <button class="num-pad-btn secondary" onclick="settingsCustSearchPadBackspace()">⌫</button>
+                                    </div>
+
+                                    <div class="cust-pad-actions">
+                                      <button class="cust-pad-action-btn secondary" onclick="settingsCustSearchPadClear()">C</button>
+                                      <button class="cust-pad-action-btn" onclick="settingsCustSearchPadOk()">OK</button>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-categories" class="tab-content">
+                                <div class="settings-section-header">
+                                    <div>
+                                        <h2 style="margin:0;">Kategorie</h2>
+                                        <div class="muted" style="margin-top:4px;">Přehled a úprava kategorií. Změny se projeví i v pokladně.</div>
+                                    </div>
+                                    <button class="btn btn-success" onclick="addNewCategory()">+ Nová kategorie</button>
+                                </div>
+
+                                <div class="settings-toolbar">
+                                    <div class="settings-toolbar-left">
+                                      <div class="field" style="min-width:280px; flex:1;">
+                                        <label class="muted" style="display:block; margin-bottom:4px;">Vyhledat kategorii</label>
+                                        <input id="settings-categories-search" type="text" placeholder="Hledat…" oninput="renderSettingsCategories()" style="width:100%;">
+                                      </div>
+                                    </div>
+                                </div>
+
+                                <div id="settings-categories-list" class="settings-categories-list"></div>
+                            </div>
+
+                            <div id="tab-products" class="tab-content">
+                                <div class="settings-section-header">
+                                    <div>
+                                      <h2 style="margin:0;">Produkty</h2>
+                                      <div class="muted" style="margin-top:4px;">Správa produktů v mřížce (rychlé vyhledání, filtrování a kompaktní tabulka).</div>
+                                    </div>
+                                    <button class="btn btn-success" onclick="addNewProduct()">+ Přidat produkt</button>
+                                </div>
+
+                                <div class="settings-toolbar">
+                                    <div class="settings-toolbar-left">
+                                      <div class="field">
+                                        <label for="settings-product-search">Hledat</label>
+                                        <input id="settings-product-search" class="input" placeholder="Název…" oninput="renderSettingsProducts()" />
+                                      </div>
+                                      <div class="field">
+                                        <label for="settings-product-cat-filter">Kategorie</label>
+                                        <select id="settings-product-cat-filter" class="input" onchange="renderSettingsProducts()"></select>
+                                      </div>
+                                      <div class="field checkbox-field">
+                                        <label>
+                                          <input type="checkbox" id="settings-product-only-visible" onchange="renderSettingsProducts()" />
+                                          Jen viditelné
+                                        </label>
+                                      </div>
+                                    </div>
+                                    <div class="settings-toolbar-right">
+                                      <div class="toolbar-actions">
+                                        <button class="btn btn-secondary" id="btn-sort-products" onclick="toggleProductsSort()" title="Třídit">↕️ Třídit: PLU</button>
+                                        <button class="btn btn-secondary" onclick="exportProductsToCSV()" title="Export produktů">⬇️ Export</button>
+                                        <button class="btn btn-secondary" onclick="triggerImportProducts()" title="Import produktů">⬆️ Import</button>
+                                        <input type="file" id="products-import-file" accept=".csv,text/csv" style="display:none" onchange="handleProductsImport(this)" />
+                                      </div>
+                                    </div>
+                                </div>
+
+                                <div id="settings-products-list" class="product-cards"></div>
+                            </div>
+
+                            <div id="tab-dashboard" class="tab-content">
+    <div class="dashv4">
+        <div class="dashv4-header">
+            <div class="dashv4-title">
+                <div class="dashv4-icon" aria-hidden="true">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <div class="dashv4-h1">MANAŽERSKÝ PŘEHLED</div>
+            </div>
+
+            <div class="dashv4-controls">
+                <div class="dashv4-seg" role="tablist" aria-label="DPH přepínač">
+                    <button type="button" id="dashv4-btn-gross" class="active" data-mode="gross">S DPH</button>
+                    <button type="button" id="dashv4-btn-net" data-mode="net">Bez DPH</button>
+                </div>
+
+                <select id="dashv4-year" class="dashv4-select" aria-label="Rok"></select>
+
+                <select id="dashv4-month" class="dashv4-select dashv4-select-month" aria-label="Měsíc"></select>
+            </div>
+        </div>
+
+        <div class="dashv4-body">
+            <div class="dashv4-left">
+                <div class="dashv4-card dashv4-card-chart">
+                    <div class="dashv4-cardhead">
+                        <div class="dashv4-cardtitle" id="dashv4-year-title">Vývoj tržeb</div>
+                        <span class="dashv4-unit">V tis. Kč</span>
+                    </div>
+                    <div class="dashv4-chart">
+                        <canvas id="dashv4-year-chart" height="220"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashv4-card dashv4-card-table">
+                    <div class="dashv4-table-head">
+                        <div class="dashv4-th dashv4-th-date">Datum</div>
+                        <div class="dashv4-th dashv4-th-right">Celkem</div>
+                        <div class="dashv4-th dashv4-th-right dashv4-th-cash">Hotově</div>
+                        <div class="dashv4-th dashv4-th-right dashv4-th-card">Kartou</div>
+                        <div class="dashv4-th dashv4-th-right dashv4-th-credit">Kredit</div>
+                    </div>
+
+                    <div class="dashv4-table-body custom-scroll" id="dashv4-daily-body"></div>
+                </div>
+            </div>
+
+            <div class="dashv4-right">
+                <div class="dashv4-card dashv4-card-cats">
+                    <div class="dashv4-cardhead">
+                        <div class="dashv4-cardtitle">
+                            Tržby dle kategorií (<span id="dashv4-month-name">—</span>)
+                        </div>
+                    </div>
+
+                    <div class="dashv4-cats custom-scroll" id="dashv4-cat-list"></div>
+                </div>
+
+                <div class="dashv4-card dashv4-card-summary">
+                    <div class="dashv4-summary">
+                        <div class="dashv4-summary-label">Celkové tržby za vybrané období</div>
+                        <div class="dashv4-summary-value" id="dashv4-period-total">0 Kč</div>
+
+                        <div class="dashv4-badges" id="dashv4-pay-badges"></div>
+                    </div>
+
+                    <button type="button" class="dashv4-export" id="dashv4-export-btn">
+                        <i class="fa-solid fa-file-export"></i>
+                        Exportovat report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-print-area" style="display:none;"></div>
+</div>
+
+                            <div id="tab-manager" class="tab-content">
+                                <h2>Správa dat a Licence</h2>
+                                
+                                <div style="padding:20px; background:#fffbe6; border:1px solid #f1c40f; border-radius:8px; margin-bottom:20px;">
+                                    <h3 style="margin-top:0; color:#d35400;">🔐 Licence</h3>
+                                    <div style="font-size:1.1rem; margin-bottom:10px;">
+                                        Stav: <b id="license-status-text" style="color:#e67e22;">Zkušební verze (zbývá 7 dní)</b>
+                                    </div>
+                                    <div style="display:flex; gap:10px; align-items:center;">
+                                        <input type="text" id="license-key-input" placeholder="Zadejte licenční klíč" style="flex:1; padding:10px; border:1px solid #ccc; border-radius:4px;">
+                                        <button class="btn btn-success" onclick="activateLicense()">AKTIVOVAT</button>
+                                    </div>
+                                    <div style="font-size:0.9em; color:#666; margin-top:5px;">
+                                        Pokud nemáte klíč, kontaktujte podporu.
+                                    </div>
+                                </div>
+
+                                <div style="padding:20px; background:white; border:1px solid #ddd; border-radius:8px;">
+                                    <h3 style="margin-top:0;">Zálohování</h3>
+                                    <button onclick="exportData()" style="width:100%; padding:15px; background:#0078d4; color:white; margin-bottom:10px; border:none; border-radius:6px; font-weight:bold;">⬇ STÁHNOUT ZÁLOHU</button>
+                                    <input type="file" id="import-file" style="display:none" onchange="importData(this)">
+                                    <button onclick="document.getElementById('import-file').click()" style="width:100%; padding:15px; background:#f39c12; color:white; border:none; border-radius:6px; font-weight:bold;">⬆ NAHRÁT ZÁLOHU</button>
+                                </div>
+
+                                <div style="margin-top:20px; padding:20px; background:white; border:1px solid #ddd; border-radius:8px;">
+                                    <h3 style="margin-top:0;">Změna PINu správce</h3>
+                                    <input type="text" id="new-password-input" placeholder="Nový PIN" style="padding:10px; width:100%; margin-bottom:10px;">
+                                    <button class="pay-btn" style="padding:10px; width:100%;" onclick="saveNewPassword()">Uložit nový PIN</button>
+                                </div>
+
+                                <div style="margin-top:20px; padding:20px; background:white; border:1px solid #ddd; border-radius:8px;">
+                                    <h3 style="margin-top:0;">DEMO reset</h3>
+                                    <div style="font-size:0.9em; color:#666; margin-bottom:10px;">
+                                        Smaže pouze vystavené účtenky (historii prodejů). Produkty, zaměstnanci, nastavení i zákazníci zůstanou beze změny.
+                                    </div>
+                                    <button onclick="demoResetReceipts()" style="width:100%; padding:15px; background:#c0392b; color:white; border:none; border-radius:6px; font-weight:bold;">🧹 SMAZAT ÚČTENKY</button>
+                                </div>
+
+                                <div style="margin-top:20px; padding:20px; background:white; border:1px solid #ddd; border-radius:8px;">
+                                    <h3 style="margin-top:0;">Tovární nastavení</h3>
+                                    <div style="font-size:0.9em; color:#666; margin-bottom:10px;">
+                                        Vymaže kompletně všechna data v pokladně (zaměstnanci + docházka, zákazníci, produkty vč. obrázků, kategorie, účtenky a základní nastavení firmy).
+                                        <br>
+                                        <b>Licence zůstane zachovaná.</b>
+                                    </div>
+                                    <button onclick="factoryResetAll()" style="width:100%; padding:15px; background:#b71c1c; color:white; border:none; border-radius:6px; font-weight:bold;">⚠️ TOVÁRNÍ NASTAVENÍ (VYMAZAT VŠE)</button>
+                                </div>
+                            </div>
+
+                            <div id="tab-employees" class="tab-content">
+                                <div class="settings-employees-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                                    <h2 style="margin:0">Zaměstnanci</h2>
+                                    <div class="settings-employees-actions" style="display:flex; gap:10px;">
+                                        <button onclick="openAttendanceReport()" style="background:#2c3e50; color:white; padding:10px 14px; border:none; font-weight:bold; border-radius:8px;">📄 VÝKAZ DOCHÁZKY</button>
+                                        <button onclick="openAttendanceExportModal()" style="background:#0078d4; color:white; padding:10px 14px; border:none; font-weight:bold; border-radius:8px;">⬇ EXPORT DO APKY</button>
+                                        <button onclick="openEmployeeModal('add')" style="background:var(--success); color:white; padding:10px 20px; font-weight:bold; border-radius:6px;">+ Přidat zaměstnance</button>
+                                    </div>
+                                </div>
+
+                                <div class="table-wrap settings-employees-table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Jméno</th>
+                                                <th>Telefon</th>
+                                                <th>PIN</th>
+                                                <th>Mzda/h</th>
+                                                <th>Příplatky (WE/SV)</th>
+                                                <th>Oprávnění</th>
+                                                <th>Akce</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="settings-employees-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div id="tab-receipts" class="tab-content">
+                                <div class="settings-section-header">
+                                    <div>
+                                        <h2 style="margin:0;">Účtenky</h2>
+                                        <div class="muted" style="margin-top:4px;">Výpis účtenek (dokladů). Standardně se zobrazí dnešní účtenky – nejnovější nahoře.</div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-toolbar">
+                                    <div class="settings-toolbar-left">
+                                        <div class="field">
+                                            <label for="receipts-filter-date">Vybrat den</label>
+                                            <input id="receipts-filter-date" type="date" onchange="renderSettingsReceipts()" />
+                                        </div>
+                                    </div>
+                                    <div class="settings-toolbar-right">
+                                        <div class="toolbar-actions">
+                                            <button class="btn btn-secondary" onclick="setReceiptsFilterToday()">Dnes</button>
+                                            <button class="btn btn-secondary" onclick="renderSettingsReceipts()">Obnovit</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="receipts-layout">
+                                    <div class="receipts-list">
+                                        <div class="table-wrap" style="max-height:56vh;">
+                                            <table class="table-modern">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="min-width:120px;">Doklad</th>
+                                                        <th style="min-width:90px;">Čas</th>
+                                                        <th style="min-width:110px;">Částka</th>
+                                                        <th style="min-width:140px;">Platba</th>
+                                                        <th style="min-width:130px; text-align:right;">Akce</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="settings-receipts-body"></tbody>
+                                            </table>
+                                            <div id="settings-receipts-empty" class="settings-receipts-empty" style="display:none;">Žádné účtenky pro vybraný den.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="receipts-preview">
+                                        <div class="receipts-preview-header">
+                                            <div style="min-width:0;">
+                                                <div style="font-weight:700;">Náhled účtenky</div>
+                                                <div id="settings-receipt-preview-title" class="muted" style="margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Vyberte účtenku vlevo…</div>
+                                            </div>
+                                        </div>
+                                        <div class="receipts-preview-area-wrap">
+                                            <div id="settings-receipt-preview-area"></div>
+                                        </div>
+                                        <div class="receipts-preview-footer">
+                                            <button class="btn btn-danger" onclick="settingsReceiptDelete()">🗑 Smazat</button>
+                                            <button class="btn btn-success" onclick="settingsReceiptPrint()">🖨 Tisknout</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-eet" class="tab-content">
+                                <h2 style="margin:0 0 10px 0;">EET</h2>
+                                <div class="settings-card">
+                                    <div style="font-size:14px; opacity:0.9; line-height:1.4;">
+                                        Zatím prázdné. V budoucnu zde bude propojení na EET 2.0 (plánováno pro rok 2027).
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div> 
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/core/state.js"></script>
+    <script src="assets/js/ui/dialogs.js"></script>
+    <script src="assets/js/ui/login-pin.js"></script>
+    <script src="assets/js/ui/number-pad.js"></script>
+    <script src="assets/js/ui/touch-keyboard-modal.js"></script>
+    <script src="assets/js/ui/password-dialog.js"></script>
+    <script src="assets/js/ui/modals.js"></script>
+    <script src="assets/js/ui/touch-dock-keyboard.js"></script>
+    <script src="assets/js/ui/resizer.js"></script>
+    <!-- Nastavení (rozděleno) -->
+    <script src="assets/js/admin/settings/ares.js"></script>
+    <script src="assets/js/admin/settings/permissions.js"></script>
+    <script src="assets/js/admin/settings/printers.js"></script>
+    <script src="assets/js/admin/settings/settings.js"></script>
+    <script src="assets/js/admin/settings/receipts.js"></script>
+
+    <!-- Admin sekce -->
+    <script src="assets/js/admin/attendance/utils.js"></script>
+    <script src="assets/js/admin/attendance/employees.js"></script>
+    <script src="assets/js/admin/attendance/terminal.js"></script>
+    <script src="assets/js/admin/attendance/report.js"></script>
+    <script src="assets/js/admin/attendance/edit.js"></script>
+    <script src="assets/js/admin/attendance/print.js"></script>
+    <script src="assets/js/admin/attendance/export.js"></script>
+    <script src="assets/js/customers/pos.js"></script>
+    <script src="assets/js/customers/admin.js"></script>
+    <!-- POS -->
+    <script src="assets/js/pos/payment.js"></script>
+    <script src="assets/js/pos/receipts.js"></script>
+    <script src="assets/js/pos/closing.js"></script>
+    <script src="assets/js/pos/parked.js"></script>
+    <script src="assets/js/pos/cart-actions.js"></script>
+    <script src="assets/js/pos/license.js"></script>
+    <!-- Core -->
+    <script src="assets/js/core/products.js"></script>
+    <script src="assets/js/core/cart.js"></script>
+    <script src="assets/js/core/dataio.js"></script>
+
+    <!-- Produkty / kategorie (rozděleno) -->
+    <script src="assets/js/admin/categories.js"></script>
+    <script src="assets/js/admin/products/state.js"></script>
+    <script src="assets/js/admin/products/helpers.js"></script>
+    <script src="assets/js/admin/products/editor.js"></script>
+    <script src="assets/js/admin/products/list.js"></script>
+    <script src="assets/js/admin/products/import_export.js"></script>
+    <script src="assets/js/admin/dashboard.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <div id="modal-products-import-preview" class="modal">
+      <div class="modal-content" style="max-width:900px;">
+        <div class="modal-header">
+          <h2 style="margin:0;">Import produktů – náhled</h2>
+          <button class="icon-close" onclick="closeModal('modal-products-import-preview')" aria-label="Zavřít"></button>
+        </div>
+        <div style="padding:16px;">
+          <div id="products-import-summary" class="muted" style="margin-bottom:12px;"></div>
+          <div style="display:grid; grid-template-columns:1fr; gap:14px;">
+            <div class="card">
+              <div class="card-header"><b>Nové produkty</b></div>
+              <div class="card-body" style="max-height:260px; overflow:auto;">
+                <table class="table" style="width:100%;">
+                  <thead><tr><th>PLU</th><th>Název</th><th>EAN</th><th>Cena</th><th>Kategorie</th></tr></thead>
+                  <tbody id="products-import-new-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><b>Duplicitní (nebudou importovány)</b></div>
+              <div class="card-body" style="max-height:200px; overflow:auto;">
+                <table class="table" style="width:100%;">
+                  <thead><tr><th>Důvod</th><th>PLU</th><th>Název</th><th>EAN</th></tr></thead>
+                  <tbody id="products-import-dup-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+            <button class="big-btn" onclick="closeModal('modal-products-import-preview')">Zrušit</button>
+            <button class="big-btn" style="background:var(--success); color:white;" onclick="confirmProductsImport()">Importovat nové</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-number-pad" class="modal" style="display:none;">
+      <div class="modal-content" style="max-width:400px; width:90%; padding:20px; border-radius:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <h2 id="num-pad-title" style="margin:0; font-size:1.4rem;">Zadejte hodnotu</h2>
+          <button class="close-x" onclick="numPadCancel()">×</button>
+        </div>
+        
+        <div id="num-pad-display" style="
+            background: #f8f9fa; 
+            border: 2px solid #ccc; 
+            border-radius: 8px; 
+            padding: 15px; 
+            font-size: 2.5rem; 
+            font-weight: bold; 
+            text-align: right; 
+            min-height: 70px; 
+            margin-bottom: 20px;
+            letter-spacing: 2px;">
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
+            <button class="num-pad-btn" onclick="numPadPress('1')">1</button>
+            <button class="num-pad-btn" onclick="numPadPress('2')">2</button>
+            <button class="num-pad-btn" onclick="numPadPress('3')">3</button>
+            
+            <button class="num-pad-btn" onclick="numPadPress('4')">4</button>
+            <button class="num-pad-btn" onclick="numPadPress('5')">5</button>
+            <button class="num-pad-btn" onclick="numPadPress('6')">6</button>
+            
+            <button class="num-pad-btn" onclick="numPadPress('7')">7</button>
+            <button class="num-pad-btn" onclick="numPadPress('8')">8</button>
+            <button class="num-pad-btn" onclick="numPadPress('9')">9</button>
+            
+            <button class="num-pad-btn secondary" onclick="numPadPress('.')">.</button>
+            <button class="num-pad-btn" onclick="numPadPress('0')">0</button>
+            <button class="num-pad-btn secondary" onclick="numPadBackspace()">⌫</button>
+        </div>
+
+        <div style="display:flex; gap:15px; margin-top:20px;">
+            <button onclick="numPadCancel()" style="flex:1; padding:15px; font-size:1.2rem; font-weight:bold; background:var(--danger); color:white; border-radius:8px;">Zrušit</button>
+            <button onclick="numPadOk()" style="flex:1; padding:15px; font-size:1.2rem; font-weight:bold; background:var(--success); color:white; border-radius:8px;">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-category-editor" class="modal">
+      <div class="modal-content card modal-product-editor" style="max-width:520px; width:92%; padding:18px; border-radius:16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <h2 id="cat-edit-title" style="margin:0;">Kategorie</h2>
+          <button class="modal-close-btn" onclick="closeModal('modal-category-editor')" aria-label="Zavřít"></button>
+        </div>
+        <div style="margin-top:14px;">
+          <label class="muted" style="display:block; margin-bottom:6px;">Název kategorie</label>
+          <input id="cat-edit-name" type="text" class="input" placeholder="Např. Nápoje" style="width:100%; font-size:1.2rem; padding:12px;">
+          <div class="muted" style="margin-top:8px; line-height:1.35;">
+            Poznámka: Změna názvu se propíše i do produktů, které tuto kategorii používají.
+          </div>
+          <input id="cat-edit-index" type="hidden" value="">
+        </div>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button class="btn" style="flex:1;" onclick="closeModal('modal-category-editor')">Zrušit</button>
+          <button id="btn-cat-delete" class="btn" style="flex:1; background:var(--danger); color:white; display:none;" onclick="deleteCategoryFromModal()">Smazat</button>
+          <button class="btn btn-success" style="flex:1;" onclick="saveCategoryModal()">Uložit</button>
+        </div>
+      </div>
+    </div>
+<!-- =============================================================
+         Globální dotyková klávesnice (dock vpravo)
+         - Otevírá se pouze při TAPu (touch/pen) do input/textarea
+         - Má číselník + abecedu + tlačítko Zavřít
+         ============================================================= -->
+    <div id="touch-dock-kb" class="touch-dock-kb" style="display:none;">
+      <div class="touch-dock-kb-header">
+        <div class="touch-dock-kb-title">Klávesnice</div>
+        <button class="touch-dock-kb-close" onclick="touchDockHide()" aria-label="Zavřít">✕</button>
+      </div>
+
+      <!-- NUMERIC -->
+      <div id="touch-dock-pane-num" class="cust-pad-grid cust-pad-grid-num">
+        <button class="num-pad-btn" onclick="touchDockPress('1')">1</button>
+        <button class="num-pad-btn" onclick="touchDockPress('2')">2</button>
+        <button class="num-pad-btn" onclick="touchDockPress('3')">3</button>
+
+        <button class="num-pad-btn" onclick="touchDockPress('4')">4</button>
+        <button class="num-pad-btn" onclick="touchDockPress('5')">5</button>
+        <button class="num-pad-btn" onclick="touchDockPress('6')">6</button>
+
+        <button class="num-pad-btn" onclick="touchDockPress('7')">7</button>
+        <button class="num-pad-btn" onclick="touchDockPress('8')">8</button>
+        <button class="num-pad-btn" onclick="touchDockPress('9')">9</button>
+
+        <button class="num-pad-btn secondary" onclick="touchDockShowAlpha()">ABC</button>
+        <button class="num-pad-btn" onclick="touchDockPress('0')">0</button>
+        <button class="num-pad-btn secondary" onclick="touchDockBackspace()">⌫</button>
+
+        <button class="num-pad-btn secondary" onclick="touchDockPress('.')">,</button>
+        <button class="num-pad-btn secondary" onclick="touchDockPress('-')">−</button>
+        <button class="num-pad-btn secondary" onclick="touchDockOk()">OK</button>
+      </div>
+
+      <!-- ALPHA -->
+      <div id="touch-dock-pane-alpha" class="cust-pad-grid cust-pad-grid-alpha" style="display:none;">
+        <button class="num-pad-btn" onclick="touchDockPress('A')">A</button>
+        <button class="num-pad-btn" onclick="touchDockPress('B')">B</button>
+        <button class="num-pad-btn" onclick="touchDockPress('C')">C</button>
+        <button class="num-pad-btn" onclick="touchDockPress('D')">D</button>
+        <button class="num-pad-btn" onclick="touchDockPress('E')">E</button>
+        <button class="num-pad-btn" onclick="touchDockPress('F')">F</button>
+
+        <button class="num-pad-btn" onclick="touchDockPress('G')">G</button>
+        <button class="num-pad-btn" onclick="touchDockPress('H')">H</button>
+        <button class="num-pad-btn" onclick="touchDockPress('I')">I</button>
+        <button class="num-pad-btn" onclick="touchDockPress('J')">J</button>
+        <button class="num-pad-btn" onclick="touchDockPress('K')">K</button>
+        <button class="num-pad-btn" onclick="touchDockPress('L')">L</button>
+
+        <button class="num-pad-btn" onclick="touchDockPress('M')">M</button>
+        <button class="num-pad-btn" onclick="touchDockPress('N')">N</button>
+        <button class="num-pad-btn" onclick="touchDockPress('O')">O</button>
+        <button class="num-pad-btn" onclick="touchDockPress('P')">P</button>
+        <button class="num-pad-btn" onclick="touchDockPress('Q')">Q</button>
+        <button class="num-pad-btn" onclick="touchDockPress('R')">R</button>
+
+        <button class="num-pad-btn" onclick="touchDockPress('S')">S</button>
+        <button class="num-pad-btn" onclick="touchDockPress('T')">T</button>
+        <button class="num-pad-btn" onclick="touchDockPress('U')">U</button>
+        <button class="num-pad-btn" onclick="touchDockPress('V')">V</button>
+        <button class="num-pad-btn" onclick="touchDockPress('W')">W</button>
+        <button class="num-pad-btn" onclick="touchDockPress('X')">X</button>
+
+        <button class="num-pad-btn secondary" onclick="touchDockShowNumeric()">123</button>
+        <button class="num-pad-btn" onclick="touchDockPress('Y')">Y</button>
+        <button class="num-pad-btn" onclick="touchDockPress('Z')">Z</button>
+        <button class="num-pad-btn secondary" style="grid-column: span 2;" onclick="touchDockPress(' ')">Mezera</button>
+        <button class="num-pad-btn secondary" onclick="touchDockBackspace()">⌫</button>
+
+        <button class="num-pad-btn secondary" onclick="touchDockPress('.')">.</button>
+        <button class="num-pad-btn secondary" onclick="touchDockPress('-')">−</button>
+        <button class="num-pad-btn secondary" onclick="touchDockOk()">OK</button>
+      </div>
+
+      <div class="cust-pad-actions" style="margin-top:12px;">
+        <button class="cust-pad-action-btn secondary" onclick="touchDockClear()">C</button>
+        <button class="cust-pad-action-btn" onclick="touchDockOk()">Zavřít</button>
+      </div>
+    </div>
+</body>
+</html>
